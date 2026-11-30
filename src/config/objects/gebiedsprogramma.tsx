@@ -111,6 +111,10 @@ const gebiedsprogramma: DynamicObject = {
                     maxSize: 819200,
                     maxFiles: 1,
                     preview: true,
+                    accept: {
+                        'image/png': ['.png'],
+                        'image/jpeg': ['.jpeg'],
+                    },
                     required: true,
                     validation: schemaDefaults.requiredString(),
                 },
