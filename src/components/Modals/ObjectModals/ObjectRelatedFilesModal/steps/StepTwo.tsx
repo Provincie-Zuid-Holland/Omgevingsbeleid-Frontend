@@ -29,7 +29,7 @@ export const StepTwo = ({
                     name="title"
                     label="Titel van bestand"
                     description="De titel wordt zichtbaar voor de bezoekers van de website, in het geval van een beleidsevaluatie is jaartal plus de titel van het beleidsdoel aan te raden."
-                    placeholder="[Jaartal] [Titel van beleidsdoel]"
+                    placeholder="[Jaartal] Beleidsevaluatie [Titel van beleidsdoel]"
                     required
                 />
             </div>

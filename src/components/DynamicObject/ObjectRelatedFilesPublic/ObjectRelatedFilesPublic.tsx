@@ -1,8 +1,10 @@
+import { useMemo } from 'react'
+
+import { Heading, ListLink } from '@pzh-ui/components'
+
 import { ObjectRelatedFileResponse } from '@/api/fetchers.schemas'
 import { ModelReturnType } from '@/config/objects/types'
 import useDownloadStorageFile from '@/hooks/useDownloadStorageFile'
-import { Heading, ListLink } from '@pzh-ui/components'
-import { useMemo } from 'react'
 
 interface ObjectRelatedFilesPublicProps {
     data: ModelReturnType
@@ -11,10 +13,8 @@ interface ObjectRelatedFilesPublicProps {
 const ObjectRelatedFilesPublic = ({ data }: ObjectRelatedFilesPublicProps) => {
     const files = useMemo(
         () =>
-            [...(data.Related_Files ?? [])].sort(
-                (a, b) =>
-                    new Date(b.Created_Date).getTime() -
-                    new Date(a.Created_Date).getTime()
+            [...(data.Related_Files ?? [])].sort((a, b) =>
+                a.Title.localeCompare(b.Title, 'nl', { numeric: true })
             ),
         [data.Related_Files]
     )
