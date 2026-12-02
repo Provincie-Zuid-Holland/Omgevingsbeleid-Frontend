@@ -2498,8 +2498,10 @@ export interface VerplichtProgrammaExtended {
     End_Validity?: string | null
     Themas?: string[]
     Hoofdlijnen?: string[]
+    Target_Codes?: string[]
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
+    Maatregelen_Statics?: ObjectStatics[]
     ObjectStatics?: VerplichtProgrammaExtendedStatics
 }
 
@@ -3070,11 +3072,13 @@ export interface VerplichtProgrammaFull {
     End_Validity?: string | null
     Themas?: string[]
     Hoofdlijnen?: string[]
+    Target_Codes?: string[]
     Hierarchy_Statics?: HierarchyStatics | null
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
     Maatregelen?: ReadRelationShortMaatregelMinimal[]
     Hierarchy_Children?: HierachyReference[]
+    Maatregelen_Statics?: ObjectStatics[]
     Gebiedsaanwijzingen_Gebieden?: GebiedBasic[]
     Hoofdlijnen_Statics?: Hoofdlijn[]
     Public_Revisions?: PublicModuleObjectRevision[]
@@ -3900,6 +3904,7 @@ export type VerplichtProgrammaPostModulePatchObjectBody = {
     Description?: string | null
     Themas?: string[] | null
     Hoofdlijnen?: string[] | null
+    Target_Codes?: string[]
 }
 
 export type VerplichtProgrammaGetModuleListLineageTreeParams = {

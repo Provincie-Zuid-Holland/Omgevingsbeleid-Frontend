@@ -36,6 +36,7 @@ export type ModalType =
     | 'objectAreaAnnotate'
     | 'objectDetails'
     | 'objectAddConnection'
+    | 'objectTargetAdd'
     | 'objectGeneralInformation'
     | 'objectRelationAdd'
     | 'objectRelationApproved'

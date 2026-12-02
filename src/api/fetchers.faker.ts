@@ -21400,6 +21400,10 @@ export const getVerplichtProgrammaViewObjectVersionResponseMock = (
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Target_Codes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
     Hierarchy_Statics: faker.helpers.arrayElement([
         faker.helpers.arrayElement([
             {
@@ -21475,6 +21479,15 @@ export const getVerplichtProgrammaViewObjectVersionResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -21658,6 +21671,10 @@ export const getVerplichtProgrammaViewObjectLatestResponseMock = (
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Target_Codes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
     Hierarchy_Statics: faker.helpers.arrayElement([
         faker.helpers.arrayElement([
             {
@@ -21733,6 +21750,15 @@ export const getVerplichtProgrammaViewObjectLatestResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -21987,6 +22013,10 @@ export const getVerplichtProgrammaGetModuleListLineageTreeResponseMock = (
             { length: faker.number.int({ min: 1, max: 10 }) },
             (_, i) => i + 1
         ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+        Target_Codes: Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
         Created_By: faker.helpers.arrayElement([
             faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
             undefined,
@@ -21995,6 +22025,15 @@ export const getVerplichtProgrammaGetModuleListLineageTreeResponseMock = (
             faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
             undefined,
         ]),
+        Maatregelen_Statics: Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => ({
+            Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            Object_ID: faker.number.int(),
+            Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        })),
         ObjectStatics: faker.helpers.arrayElement([
             {
                 Owner_1: faker.helpers.arrayElement([
@@ -22084,6 +22123,10 @@ export const getVerplichtProgrammaViewModuleObjectLatestResponseMock = (
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Target_Codes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
     Hierarchy_Statics: faker.helpers.arrayElement([
         faker.helpers.arrayElement([
             {
@@ -22159,6 +22202,15 @@ export const getVerplichtProgrammaViewModuleObjectLatestResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -22342,6 +22394,10 @@ export const getGetModulesObjectVerplichtProgrammaVersionResponseMock = (
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Target_Codes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
     Hierarchy_Statics: faker.helpers.arrayElement([
         faker.helpers.arrayElement([
             {
@@ -22417,6 +22473,15 @@ export const getGetModulesObjectVerplichtProgrammaVersionResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -22660,6 +22725,10 @@ export const getGetRevisionsVerplichtProgrammaVersionResponseMock = (
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Target_Codes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
     Hierarchy_Statics: faker.helpers.arrayElement([
         faker.helpers.arrayElement([
             {
@@ -22735,6 +22804,15 @@ export const getGetRevisionsVerplichtProgrammaVersionResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },

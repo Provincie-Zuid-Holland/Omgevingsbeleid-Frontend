@@ -38,7 +38,7 @@ export interface DynamicObjectSearchProps extends Omit<
     placeholder?: string
     /** Label of field (optional) */
     label?: string
-    /** Filter items by UUID or Object_ID */
+    /** Exclude items by the selected objectKey (UUID, ID, or code) */
     filter?: number | string | number[] | string[]
     /** Filter params */
     filterParams?: Omit<RequestData, 'query'>
@@ -141,7 +141,9 @@ const DynamicObjectSearch = ({
             const value =
                 objectKey === 'Object_UUID'
                     ? object.Model.UUID
-                    : object.Model.Object_ID
+                    : objectKey === 'Object_Code'
+                      ? object.Model.Code
+                      : object.Model.Object_ID
             return Array.isArray(filter)
                 ? !(filter as (string | number)[]).includes(
                       value as string | number
@@ -174,19 +176,19 @@ const DynamicObjectSearch = ({
                 let filteredObject = data.results
 
                 if (filter) {
-                    filteredObject = data.results.filter(object =>
-                        Array.isArray(filter)
-                            ? objectKey === 'Object_UUID'
-                                ? !(filter as string[]).includes(
-                                      object.Model.UUID || ''
-                                  )
-                                : !(filter as number[]).includes(
-                                      object.Model.Object_ID || 0
-                                  )
-                            : objectKey === 'Object_UUID'
-                              ? object.Model.UUID !== filter
-                              : object.Model.Object_ID !== filter
-                    )
+                    filteredObject = data.results.filter(object => {
+                        const value =
+                            objectKey === 'Object_UUID'
+                                ? object.Model.UUID
+                                : objectKey === 'Object_Code'
+                                  ? object.Model.Code
+                                  : object.Model.Object_ID
+                        return Array.isArray(filter)
+                            ? !(filter as (string | number)[]).includes(
+                                  value as string | number
+                              )
+                            : value !== filter
+                    })
                 }
 
                 const options = filteredObject.map(toOption)

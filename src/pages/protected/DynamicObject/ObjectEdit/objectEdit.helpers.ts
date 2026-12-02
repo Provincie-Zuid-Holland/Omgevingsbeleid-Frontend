@@ -1,6 +1,7 @@
 import { QueryClient } from '@tanstack/react-query'
 
 import { getPublicationValueListsGetThemaQueryOptions } from '@/api/fetchers'
+import { ObjectStatics } from '@/api/fetchers.schemas'
 import { Model } from '@/config/objects/types'
 
 export type FormData = Record<string, any>
@@ -135,11 +136,14 @@ export const getDefaultValues = (object?: Record<string, any>) => ({
             value: item.Code,
         })),
     }),
-    ...(object?.Geo_Statics && {
-        Target_Codes: object.Geo_Statics.map((item: any) => ({
-            label: item.Cached_Title,
-            value: item.Code,
-        })),
+    ...((object?.Maatregelen_Statics ?? object?.Geo_Statics) && {
+        Target_Codes: (object?.Maatregelen_Statics ?? object?.Geo_Statics).map(
+            (item: ObjectStatics) => ({
+                label: item.Cached_Title,
+                objectType: item.Object_Type,
+                value: item.Code,
+            })
+        ),
     }),
     ...(object?.Hoofdlijnen_Statics && {
         Hoofdlijnen: object.Hoofdlijnen_Statics.map((item: any) => ({
