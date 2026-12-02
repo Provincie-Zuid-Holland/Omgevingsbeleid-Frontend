@@ -287,15 +287,16 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                         </div>
                     )}
 
-                    {!!model.hasRelatedFiles && (
-                        <div
-                            className={classNames('order-9', {
-                                'mt-4 md:mt-8': true,
-                                'line-through': isTerminate,
-                            })}>
-                            <ObjectRelatedFilesPublic data={data || {}} />
-                        </div>
-                    )}
+                    {!!model.hasRelatedFiles &&
+                        !!data.Related_Files?.length && (
+                            <div
+                                className={classNames('order-9', {
+                                    'mt-4 md:mt-8': true,
+                                    'line-through': isTerminate,
+                                })}>
+                                <ObjectRelatedFilesPublic data={data || {}} />
+                            </div>
+                        )}
                 </div>
 
                 <div className="order-1 col-span-6 xl:col-span-2">
