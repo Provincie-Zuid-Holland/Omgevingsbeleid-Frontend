@@ -36,7 +36,8 @@ const DynamicSection = ({
                     isFirst={index === 0}
                     isLocked={isLocked}
                     model={model}
-                    {...(field.type === 'search' && {
+                    {...((field.type === 'search' ||
+                        field.type === 'connections') && {
                         defaultValue: defaultValues?.[field.name],
                     })}
                     {...field}

@@ -2501,6 +2501,7 @@ export interface VerplichtProgrammaExtended {
     Target_Codes?: string[]
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
+    Maatregelen_Statics?: ObjectStatics[]
     ObjectStatics?: VerplichtProgrammaExtendedStatics
 }
 
@@ -3077,6 +3078,7 @@ export interface VerplichtProgrammaFull {
     Modified_By?: UserShort | null
     Maatregelen?: ReadRelationShortMaatregelMinimal[]
     Hierarchy_Children?: HierachyReference[]
+    Maatregelen_Statics?: ObjectStatics[]
     Gebiedsaanwijzingen_Gebieden?: GebiedBasic[]
     Hoofdlijnen_Statics?: Hoofdlijn[]
     Public_Revisions?: PublicModuleObjectRevision[]

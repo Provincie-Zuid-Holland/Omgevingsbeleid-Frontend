@@ -11,8 +11,6 @@ import { DynamicObjectSearchProps } from '@/components/DynamicObject/DynamicObje
 import { FieldAreaAnnotateProps } from '@/components/Form/FieldAreaAnnotate/FieldAreaAnnotate'
 import { Validation } from '@/validation/zodSchema'
 
-import { ModelReturnType, ModelType } from './objects/types'
-
 export type DynamicSection<FieldType = string> = {
     /** Description of section */
     description?: string
@@ -57,13 +55,8 @@ export type DynamicField<FieldType = string> =
           >)
     | (DynamicFieldBase<FieldType> & {
           type: 'connections'
-          allowedConnections: {
-              /** Type of connection */
-              type: ModelType
-              /** Key of connection, this corresponds with the API field */
-              key: keyof ModelReturnType
-          }[]
-      })
+          searchDescription: string
+      } & DynamicObjectSearchProps)
     | (DynamicFieldBase<FieldType> & {
           type: 'search'
       } & DynamicObjectSearchProps)

@@ -17,6 +17,7 @@ const generateDynamicSchema = (sections: DynamicSection[]) => {
                 case 'select':
                 case 'image':
                 case 'search':
+                case 'connections':
                 case 'array':
                 case 'areaAnnotate':
                     return (dynamicSchema = dynamicSchema.extend({

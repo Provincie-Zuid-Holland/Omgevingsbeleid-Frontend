@@ -90,22 +90,18 @@ const verplichtProgramma: DynamicObject = {
                 },
                 {
                     name: 'Target_Codes',
-                    label: 'Maatregelen',
-                    type: 'search',
-                    isMulti: true,
-                    placeholder: 'Zoek op maatregelen',
+                    label: 'Onderdelen van het verplichte programma',
+                    description:
+                        'Geef aan welke onderdelen bij dit verplichte programma horen.',
+                    type: 'connections',
+                    searchDescription:
+                        'Selecteer een maatregel of beleidsuitwerking om toe te voegen aan het verplichte programma.',
+                    placeholder:
+                        'Zoek en kies een maatregel of beleidsuitwerking',
                     filterParams: {
                         object_types: ['maatregel'],
                     },
                     filterOnModule: true,
-                    objectKey: 'Object_Code',
-                    components: {
-                        DropdownIndicator: () => (
-                            <div className="mr-4">
-                                <AngleDown className="text-pzh-blue-900" />
-                            </div>
-                        ),
-                    },
                     required: true,
                     validation: schemaDefaults.options,
                 },

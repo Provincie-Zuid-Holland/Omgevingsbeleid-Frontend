@@ -21480,6 +21480,15 @@ export const getVerplichtProgrammaViewObjectVersionResponseMock = (
             undefined,
         ]),
     })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -21741,6 +21750,15 @@ export const getVerplichtProgrammaViewObjectLatestResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -22007,6 +22025,15 @@ export const getVerplichtProgrammaGetModuleListLineageTreeResponseMock = (
             faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
             undefined,
         ]),
+        Maatregelen_Statics: Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => ({
+            Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            Object_ID: faker.number.int(),
+            Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        })),
         ObjectStatics: faker.helpers.arrayElement([
             {
                 Owner_1: faker.helpers.arrayElement([
@@ -22175,6 +22202,15 @@ export const getVerplichtProgrammaViewModuleObjectLatestResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -22437,6 +22473,15 @@ export const getGetModulesObjectVerplichtProgrammaVersionResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
@@ -22759,6 +22804,15 @@ export const getGetRevisionsVerplichtProgrammaVersionResponseMock = (
             ]),
             undefined,
         ]),
+    })),
+    Maatregelen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
     })),
     Gebiedsaanwijzingen_Gebieden: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
