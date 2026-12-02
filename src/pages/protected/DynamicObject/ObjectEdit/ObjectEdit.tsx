@@ -77,7 +77,11 @@ const ObjectEdit = ({ model }: ObjectEditProps) => {
     ) => {
         if (!payload || !moduleId || !objectId || !patchObject) return
 
-        const cleanedPayload = normalizePayload(payload, initialData)
+        const cleanedPayload = await normalizePayload(
+            payload,
+            initialData,
+            queryClient
+        )
 
         try {
             if ('File' in cleanedPayload && cleanedPayload.File) {

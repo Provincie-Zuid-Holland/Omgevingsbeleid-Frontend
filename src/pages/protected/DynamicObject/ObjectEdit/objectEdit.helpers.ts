@@ -1,3 +1,6 @@
+import { QueryClient } from '@tanstack/react-query'
+
+import { getPublicationValueListsGetThemaQueryOptions } from '@/api/fetchers'
 import { Model } from '@/config/objects/types'
 
 export type FormData = Record<string, any>
@@ -35,7 +38,11 @@ const isVisuallyEmptyRichText = (value: unknown): boolean => {
     return text.length === 0
 }
 
-export const normalizePayload = (payload: FormData, initialData: FormData) => {
+export const normalizePayload = async (
+    payload: FormData,
+    initialData: FormData,
+    queryClient: QueryClient
+): Promise<FormData> => {
     const cleanedPayload = Object.fromEntries(
         Object.entries(payload).filter(([key]) => key in initialData)
     ) as FormData
@@ -65,6 +72,21 @@ export const normalizePayload = (payload: FormData, initialData: FormData) => {
 
     if ('Roles' in cleanedPayload) {
         cleanedPayload.Role = ''
+    }
+
+    if (Array.isArray(cleanedPayload.Themas) && cleanedPayload.Themas.length) {
+        const data = await queryClient.ensureQueryData(
+            getPublicationValueListsGetThemaQueryOptions()
+        )
+        const supported = new Set(
+            data.themas
+                .filter(theme => !theme.deprecated)
+                .map(theme => theme.label)
+        )
+        cleanedPayload.Themas = cleanedPayload.Themas.filter(
+            (theme: unknown) =>
+                typeof theme === 'string' && supported.has(theme)
+        )
     }
 
     return cleanedPayload

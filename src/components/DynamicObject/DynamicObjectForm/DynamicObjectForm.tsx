@@ -71,7 +71,6 @@ const ObjectForm = <TData extends FormikValues>({
     dirty,
     defaultValues,
     canEdit = true,
-    ...rest
 }: Omit<DynamicObjectFormProps<TData>, 'initialData' | 'handleSubmit'> &
     FormikProps<TData>) => {
     const sections = model.dynamicSections
