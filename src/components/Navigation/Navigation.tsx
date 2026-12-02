@@ -108,7 +108,7 @@ const Navigation = () => {
                         </MenuIcon>
                     ) : null}
 
-                    {!isSearchResultsPage && (
+                    {!isSearchResultsPage && !userIsInMuteerEnvironment && (
                         <SearchBar
                             placeholder="Zoeken"
                             className="hidden sm:block"
