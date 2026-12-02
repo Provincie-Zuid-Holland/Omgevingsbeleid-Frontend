@@ -51,4 +51,9 @@ describe('Navigation', () => {
         setup()
         expect(screen.getByPlaceholderText('Zoeken')).toBeTruthy()
     })
+
+    it('Hides the search bar in the muteer environment', () => {
+        setup(undefined, ['/muteer'])
+        expect(screen.queryByPlaceholderText('Zoeken')).toBeFalsy()
+    })
 })
