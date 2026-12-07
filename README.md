@@ -1,307 +1,87 @@
-<img src="https://www.zuid-holland.nl/publish/pages/28722/pzh-basislogo-rgb_export-figma.svg" alt="Provincie Zuid-Holland logo" width="220px">
+<img src="https://www.zuid-holland.nl/publish/pages/28722/pzh-basislogo-rgb_export-figma.svg" alt="Logo van de provincie Zuid-Holland" width="220">
 
-# Omgevingsbeleid front-end · ![License](https://img.shields.io/github/license/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend)
+# Omgevingsbeleid front-end
 
-## Objectives
+Provincie Zuid-Holland heeft haar beleid eenvoudiger, transparanter en toegankelijker gemaakt. Via deze webapplicatie kan je al het Omgevingsbeleid van de provincie Zuid-Holland inzien. Denk bijvoorbeeld aan de provinciale ambities voor een duurzame economie, de regelgeving rondom gevaarlijke gassen of aan de maatregelen die de provincie neemt om natuur te herstellen.
 
-The Province of South-Holland believes that everyone should be able to easily view its policies. By digitalizing them, the province aims to make its policies more transparant, accesible, current, and informative. This way new initiatives can be carried out faster and better and in turn will result in more coherent policies.
-By storing policies in a database instead of in a document, the province also aims to make the proces of creating new or adjusting policies more efficient and in line with the new Dutch standards ([STOP](https://www.koopoverheid.nl/standaarden/stop-standaard)) for publishing governmental plans.
+Zo wordt voor iedereen zichtbaar waar de provincie aan wil werken en wat binnen de provinciegrenzen is toegestaan. Daarnaast kan het Omgevingsbeleid digitaal worden aangepast zodat het altijd up-to-date is. [Open Omgevingsbeleid](https://omgevingsbeleid.zuid-holland.nl/)
 
-## Application
+De provincie slaat het beleid op in een database om het makkelijker actueel te houden en wijzigingen efficiënter te verwerken. Het doel is om beleid in samenhang te kunnen ontwikkelen en bij publicatie aan te sluiten op de Standaard Officiële Publicaties (STOP). [Lees meer over STOP](https://www.koopoverheid.nl/standaarden/stop-standaard)
 
-The application digitalizes the 'physical living environment' policies of the Province of South-Holland. Non authorized users can search policies by text or using a map, see in what area they apply and and view connections between policies. Authorized users can adjust and manage the policies. You can view the roadmap [here](https://www.figma.com/proto/hg7QFPhoCg0juUu3jEdG6w/Omgevingsbeleid-Roadmap?page-id=0%3A1&node-id=1%3A4&viewport=430%2C426%2C0.17213496565818787&scaling=min-zoom&starting-point-node-id=1%3A4).
+## Lokaal ontwikkelen
 
-## Standard for Public Code
-
-It is the intent of the Omgevingsbeleid development community to develop the codebase collaboratively.
-Adhering to the criteria set forth in [the Standard for Public Code](https://standard.publiccode.net/) gives us confidence in the process.
-Therefore, The Province of South-Holland is committed to maintaining and developing Omgevingsbeleid front-end at a level of quality that meets the Standard for Public Code.
-
-## Pre-Requisites
+### Benodigdheden
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en/)
-- [Yarn](https://yarnpkg.com/getting-started/install)
+- Node.js in de versie uit [.nvmrc](.nvmrc)
+- Yarn in de versie uit [package.json](package.json). Activeer Yarn met `corepack enable` als je Corepack gebruikt.
 
-## Setting up a local version
+### Installeren en starten
 
----
-
-### Clone and install packages
-
-```sh
-git clone https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend.git
-cd Omgevingsbeleid-Frontend
-yarn
-```
-
-### Create a .env file
-
-Create a `.env` file in the root of the project with the following variables:
-
-```env
-VITE_API_URL_DEV=
-VITE_API_URL_TEST=
-VITE_API_URL_ACC=
-VITE_API_URL_PROD=
-VITE_GEOSERVER_API_URL=        # Used in the Geoserver API url (in axiosGeoJSON.ts)
-VITE_API_ENV=dev               # Used to get correct API url (in instance.ts)
-VITE_KEY_API_ACCESS_TOKEN=     # Used to set login token
-VITE_KEY_IDENTIFIER=           # Used to set login identifier
-VITE_ENABLE_AXE=true           # Used to see accessibility issues in the console
-VITE_GTAG_ID=                  # Used to enable tracking using Google Tag Manager
-VITE_CRYPTO_SECRET_KEY=        # Used for encryption/decryption in utils/encryption.ts
-```
-
-## Available scripts
-
----
-
-- **Start development server:**
+1. Kloon de repository en installeer de pakketten.
 
     ```sh
-    yarn start
+    git clone https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend.git
+    cd Omgevingsbeleid-Frontend
+    yarn install
     ```
 
-    Runs the app in development mode at [http://localhost:3000](http://localhost:3000/). Supports Vite HMR for fast refresh.
-
-- **Run tests:**
+2. Maak bij een nieuwe installatie een lokaal configuratiebestand aan.
 
     ```sh
-    yarn test
+    cp .env.example .env
     ```
 
-    Launches the test runner in interactive watch mode. Uses [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+    Gebruik [`.env.example`](.env.example) als overzicht van de beschikbare variabelen. Kies met `VITE_API_ENV` een omgeving (`dev`, `test`, `acc` of `prod`) en vul de bijbehorende `VITE_API_URL_*` in. Voor de kaartlagen stel je ook `VITE_GEOSERVER_API_URL` in. Met `VITE_ENABLE_AXE=true` zie je tijdens het ontwikkelen toegankelijkheidsmeldingen in de browserconsole.
 
-- **Build for production:**
+3. Start de ontwikkelserver.
 
     ```sh
-    yarn build
+    yarn dev
     ```
 
-    Builds the app for production to the `dist` folder.
+    Open [http://localhost:3000](http://localhost:3000/). Vite verwerkt wijzigingen terwijl de server draait.
 
-- **Generate API types and fetchers (Orval):**
+## Commando’s
 
-    ```sh
-    yarn generate-types
-    ```
+| Commando                   | Wat het doet                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `yarn dev` of `yarn start` | Start Vite en werkt de Tailwind-stijlen bij wanneer bestanden veranderen.    |
+| `yarn test`                | Start Vitest in interactieve modus.                                          |
+| `yarn test:run`            | Voert de tests één keer uit.                                                 |
+| `yarn lint`                | Controleert de code met Oxlint.                                              |
+| `yarn typecheck`           | Controleert de TypeScript-types zonder uitvoerbestanden te schrijven.        |
+| `yarn format:check`        | Controleert de opmaak met Prettier.                                          |
+| `yarn build`               | Bouwt de applicatie voor productie. De uitvoer staat in `build/`.            |
+| `yarn preview`             | Start een lokale preview van de productiebuild. Voer eerst `yarn build` uit. |
+| `yarn generate-types`      | Genereert API-code en TypeScript-modellen met Orval.                         |
 
-    Generates TypeScript API clients and models from the OpenAPI spec using [Orval](https://orval.dev/).
+## Mappen structuur
 
-## Source File Structure
-
----
-
-```
-src/
-  api/            # API clients and generated fetchers (Orval)
-  App/            # Main application component and routing
-  components/     # Reusable UI components
-  config/         # Configuration files for policy objects
-  constants/      # Application-wide constants
-  context/        # React context providers
-  css/            # Tailwind and Sass styles
-  fonts/          # Custom fonts
-  hooks/          # Custom React hooks
-  images/         # Images and logos
-  mocks/          # Mock data for development/testing
-  pages/          # Page-level components
-  store/          # State management
-  templates/      # Page and component templates
-  types/          # TypeScript types and interfaces
-  utils/          # Utility functions (e.g., encryption)
-  validation/     # Validation schemas
-```
+| Map                                                                                          | Inhoud                                                  |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [`src/App/`](src/App/) en [`src/pages/`](src/pages/)                                         | Hoofdcomponent, routing en pagina’s.                    |
+| [`src/components/`](src/components/) en [`src/templates/`](src/templates/)                   | Herbruikbare interfacecomponenten en sjablonen.         |
+| [`src/api/`](src/api/) en [`src/mocks/`](src/mocks/)                                         | API-clients, gegenereerde code en testgegevens.         |
+| [`src/config/`](src/config/) en [`src/validation/`](src/validation/)                         | Configuratie voor beleidsobjecten en validatieschema’s. |
+| [`src/context/`](src/context/), [`src/hooks/`](src/hooks/) en [`src/store/`](src/store/)     | React-context, hooks en applicatiestatus.               |
+| [`src/constants/`](src/constants/), [`src/types/`](src/types/) en [`src/utils/`](src/utils/) | Constanten, TypeScript-types en hulpfuncties.           |
+| [`src/css/`](src/css/), [`src/fonts/`](src/fonts/) en [`src/images/`](src/images/)           | Stijlen, lettertypen en afbeeldingen.                   |
 
 ### API
 
-- `instance.ts` - Axios instance for the main API ([API docs](https://api-obzh.azurewebsites.net/docs))
-- `axiosGeoJSON.ts` - Axios instance for the GEO Server
-- `axiosLocatieserver.ts` - Axios instance for PDOK Location server
-- `fetchers.ts` - **Generated**: All API endpoints (Orval)
-- `fetchers.schemas.ts` - **Generated**: All TypeScript models (Orval)
+[`instance.ts`](src/api/instance.ts) configureert Axios voor de Omgevingsbeleid-API. [`axiosGeoJSON.ts`](src/api/axiosGeoJSON.ts) maakt verbinding met GeoServer en [`axiosLocatieserver.ts`](src/api/axiosLocatieserver.ts) met de PDOK Locatieserver.
 
-Generate these files with:
+Met `yarn generate-types` leest Orval `/openapi.json` van de API-omgeving die je in `.env` hebt ingesteld. Het genereert onder meer `fetchers.ts` en `fetchers.schemas.ts` in `src/api/`. Zie [de Orval-configuratie](orval.config.ts) en [de API-documentatie](https://api-obzh.azurewebsites.net/docs).
 
-```sh
-yarn generate-types
-```
+### Stijlen en tests
 
-### Styling
+De applicatie gebruikt Tailwind CSS en Sass. De belangrijkste stijlbestanden zijn [`tailwind.src.css`](src/css/tailwind.src.css) en [`styles.scss`](src/css/styles.scss). De tests gebruiken Vitest en React Testing Library.
 
-- Uses [Tailwind CSS](https://tailwindcss.com/) and Sass for styling.
-- Custom classes are defined in `tailwind.src.css` and `styles.scss`.
+## Bijdragen
 
-### Testing
+De provincie Zuid-Holland ontwikkelt en onderhoudt deze code samen met de ontwikkelgemeenschap en streeft ernaar te voldoen aan de [Standard for Public Code](https://standard.publiccode.net/). Wil je bijdragen? Lees de [richtlijnen voor bijdragen](CONTRIBUTING.md).
 
-- Static testing via ESLint.
-- Unit testing with [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+## Licentie
 
-## Contributors ✨
-
-Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://www.copebo.nl"><img src="https://avatars.githubusercontent.com/u/54364210?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Coen</b>
-        </sub>
-      </a>
-      <br />
-      <a href="#design-copebo" title="Design">🎨</a>
-      <a href="#content-copebo" title="Content">🖋</a>
-      <a href="#userTesting-copebo" title="User Testing">📓</a>
-      <a href="#a11y-copebo" title="Accessibility">️️️️♿️</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Aidenbuis">
-        <img src="https://avatars.githubusercontent.com/u/9105359?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Aiden Buis</b>
-        </sub>
-      </a>
-      <br />
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Aidenbuis" title="Code">💻</a>
-      <a href="#a11y-Aidenbuis" title="Accessibility">️️️️♿️</a>
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Aidenbuis" title="Tests">⚠️</a>
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Aidenbuis" title="Documentation">📖</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Stefwint">
-        <img src="https://avatars.githubusercontent.com/u/13415565?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Stef Winterswijk</b>
-        </sub>
-      </a>
-      <br />
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Stefwint" title="Code">💻</a>
-      <a href="#a11y-Stefwint" title="Accessibility">️️️️♿️</a>
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Stefwint" title="Tests">⚠️</a>
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Stefwint" title="Documentation">📖</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Paulien-Wan">
-        <img src="https://avatars.githubusercontent.com/u/62105106?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Paulien-Wan</b>
-        </sub>
-      </a>
-      <br />
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Paulien-Wan" title="Tests">⚠️</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/JasonKAEC">
-        <img src="https://avatars.githubusercontent.com/u/74307248?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>JasonKAEC</b>
-        </sub>
-      </a>
-      <br />
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=JasonKAEC" title="Code">💻</a>
-      <a href="#a11y-JasonKAEC" title="Accessibility">️️️️♿️</a>
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=JasonKAEC" title="Tests">⚠️</a>
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=JasonKAEC" title="Documentation">📖</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/HagenaarC">
-        <img src="https://avatars.githubusercontent.com/u/60137925?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>HagenaarC</b>
-        </sub>
-      </a>
-      <br />
-      <a href="#business-HagenaarC" title="Business development">💼</a>
-    </td>
-    <td align="center">
-      <a href="http://freesa.org">
-        <img src="https://avatars.githubusercontent.com/u/1174254?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Eric Herman</b>
-        </sub>
-      </a>
-      <br />
-      <a href="#mentoring-ericherman" title="Mentoring">🧑‍🏫</a>
-    </td>
-    <td align="center">
-      <a href="http://www.linkedin.com/in/bernardvuijk">
-        <img src="https://avatars.githubusercontent.com/u/60785505?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Bernard Vuijk</b>
-        </sub>
-      </a>
-      <br />
-      <a href="#projectManagement-BernardVuijk" title="Project Management">📆</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/EVerhaar">
-        <img src="https://avatars.githubusercontent.com/u/57626563?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Erik</b>
-        </sub>
-      </a>
-      <br />
-      <a href="#maintenance-EVerhaar" title="Maintenance">🚧</a>
-      <a href="#content-EVerhaar" title="Content">🖋</a>
-      <a href="#userTesting-EVerhaar" title="User Testing">📓</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Swendude">
-        <img src="https://avatars.githubusercontent.com/u/2640691?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Swen Mulderij</b>
-        </sub>
-      </a>
-      <br />
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Swendude" title="Code">💻</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Kingmar1">
-        <img src="https://avatars.githubusercontent.com/u/19493141?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>Kingmar1</b>
-        </sub>
-      </a>
-      <br />
-      <a href="https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-Frontend/commits?author=Kingmar1" title="Code">💻</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/ReadMarten">
-        <img src="https://avatars.githubusercontent.com/u/8004997?v=4?s=100" width="100px;" alt=""/>
-        <br />
-        <sub>
-          <b>ReadMarten</b>
-        </sub>
-      </a>
-      <br />
-      <a href="#business-ReadMarten" title="Business development">💼</a>
-    </td>
-  </tr>
-</table>
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+De code valt onder de [European Union Public Licence (EUPL), versie 1.2](LICENSE.md).
