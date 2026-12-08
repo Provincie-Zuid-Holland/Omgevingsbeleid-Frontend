@@ -41,6 +41,9 @@ import type {
     BeleidsregelFull,
     BeleidsregelStaticStatics,
     BeleidsregelUUID,
+    BeleidsuitwerkingFull,
+    BeleidsuitwerkingStaticStatics,
+    BeleidsuitwerkingUUID,
     DocumentFull,
     DocumentStaticStatics,
     DocumentUUID,
@@ -85,6 +88,8 @@ import type {
     PagedResponseBeleidskeuzeExtended,
     PagedResponseBeleidsregelBasic,
     PagedResponseBeleidsregelExtended,
+    PagedResponseBeleidsuitwerkingBasic,
+    PagedResponseBeleidsuitwerkingExtended,
     PagedResponseDocumentBasic,
     PagedResponseDocumentExtended,
     PagedResponseGebiedBasic,
@@ -100,9 +105,9 @@ import type {
     PagedResponseMaatregelBasic,
     PagedResponseMaatregelExtended,
     PagedResponseModule,
-    PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseNationaalBelangBasic,
-    PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseProgrammaAlgemeenBasic,
     PagedResponseProgrammaAlgemeenExtended,
     PagedResponsePublication,
@@ -117,7 +122,7 @@ import type {
     PagedResponsePublicationTemplate,
     PagedResponsePublicationVersionShort,
     PagedResponsePublicModuleShort,
-    PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseStorageFileBasic,
     PagedResponseUnifiedPackage,
     PagedResponseUser,
@@ -643,11 +648,11 @@ export const getModulesGetModuleSnapshotResponseMock = (
 export const getModulesGetListModuleObjectsResponseMock = (
     overrideResponse: Partial<
         Extract<
-            PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+            PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
             object
         >
     > = {}
-): PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic => ({
+): PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic => ({
     total: faker.number.int(),
     offset: faker.number.int(),
     limit: faker.number.int(),
@@ -1108,6 +1113,79 @@ export const getModulesGetListModuleObjectsResponseMock = (
                     ]),
                     undefined,
                 ]),
+                Next_Version: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        {
+                            UUID: faker.string.uuid(),
+                            Title: faker.string.alpha({
+                                length: { min: 10, max: 20 },
+                            }),
+                            Start_Validity:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            End_Validity: faker.helpers.arrayElement([
+                                faker.helpers.arrayElement([
+                                    faker.date
+                                        .past()
+                                        .toISOString()
+                                        .slice(0, 19) + 'Z',
+                                    null,
+                                ]),
+                                undefined,
+                            ]),
+                            Created_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Modified_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Previous_UUID: faker.string.uuid(),
+                        },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
                 Next_Version: faker.helpers.arrayElement([
                     faker.helpers.arrayElement([
                         {
@@ -1715,11 +1793,11 @@ export const getObjectsViewObjectCountsResponseMock =
 export const getObjectsDoListAllLatestResponseMock = (
     overrideResponse: Partial<
         Extract<
-            PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+            PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
             object
         >
     > = {}
-): PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic => ({
+): PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic => ({
     total: faker.number.int(),
     offset: faker.number.int(),
     limit: faker.number.int(),
@@ -2169,6 +2247,79 @@ export const getObjectsDoListAllLatestResponseMock = (
                     ]),
                     undefined,
                 ]),
+                Next_Version: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        {
+                            UUID: faker.string.uuid(),
+                            Title: faker.string.alpha({
+                                length: { min: 10, max: 20 },
+                            }),
+                            Start_Validity:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            End_Validity: faker.helpers.arrayElement([
+                                faker.helpers.arrayElement([
+                                    faker.date
+                                        .past()
+                                        .toISOString()
+                                        .slice(0, 19) + 'Z',
+                                    null,
+                                ]),
+                                undefined,
+                            ]),
+                            Created_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Modified_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Previous_UUID: faker.string.uuid(),
+                        },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
                 Next_Version: faker.helpers.arrayElement([
                     faker.helpers.arrayElement([
                         {
@@ -3922,11 +4073,11 @@ export const getPublicationsPostEditPublicationResponseMock = (
 export const getSearchGetSearchResponseMock = (
     overrideResponse: Partial<
         Extract<
-            PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+            PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
             object
         >
     > = {}
-): PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic => ({
+): PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic => ({
     total: faker.number.int(),
     offset: faker.number.int(),
     limit: faker.number.int(),
@@ -4360,6 +4511,79 @@ export const getSearchGetSearchResponseMock = (
                     ]),
                     undefined,
                 ]),
+                Next_Version: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        {
+                            UUID: faker.string.uuid(),
+                            Title: faker.string.alpha({
+                                length: { min: 10, max: 20 },
+                            }),
+                            Start_Validity:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            End_Validity: faker.helpers.arrayElement([
+                                faker.helpers.arrayElement([
+                                    faker.date
+                                        .past()
+                                        .toISOString()
+                                        .slice(0, 19) + 'Z',
+                                    null,
+                                ]),
+                                undefined,
+                            ]),
+                            Created_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Modified_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Previous_UUID: faker.string.uuid(),
+                        },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
                 Next_Version: faker.helpers.arrayElement([
                     faker.helpers.arrayElement([
                         {
@@ -12848,6 +13072,2320 @@ export const getGetRevisionsBeleidsregelVersionResponseMock = (
     ...overrideResponse,
 })
 
+export const getBeleidsuitwerkingListValidLineagesResponseMock = (
+    overrideResponse: Partial<
+        Extract<PagedResponseBeleidsuitwerkingBasic, object>
+    > = {}
+): PagedResponseBeleidsuitwerkingBasic => ({
+    total: faker.number.int(),
+    offset: faker.number.int(),
+    limit: faker.number.int(),
+    results: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Next_Version: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                {
+                    UUID: faker.string.uuid(),
+                    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    Start_Validity:
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    End_Validity: faker.helpers.arrayElement([
+                        faker.helpers.arrayElement([
+                            faker.date.past().toISOString().slice(0, 19) + 'Z',
+                            null,
+                        ]),
+                        undefined,
+                    ]),
+                    Created_Date:
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    Modified_Date:
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    Previous_UUID: faker.string.uuid(),
+                },
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingListValidLineageTreeResponseMock = (
+    overrideResponse: Partial<
+        Extract<PagedResponseBeleidsuitwerkingBasic, object>
+    > = {}
+): PagedResponseBeleidsuitwerkingBasic => ({
+    total: faker.number.int(),
+    offset: faker.number.int(),
+    limit: faker.number.int(),
+    results: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Next_Version: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                {
+                    UUID: faker.string.uuid(),
+                    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    Start_Validity:
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    End_Validity: faker.helpers.arrayElement([
+                        faker.helpers.arrayElement([
+                            faker.date.past().toISOString().slice(0, 19) + 'Z',
+                            null,
+                        ]),
+                        undefined,
+                    ]),
+                    Created_Date:
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    Modified_Date:
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    Previous_UUID: faker.string.uuid(),
+                },
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingViewObjectVersionResponseMock = (
+    overrideResponse: Partial<Extract<BeleidsuitwerkingFull, object>> = {}
+): BeleidsuitwerkingFull => ({
+    Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+    Code: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 20 } }),
+        undefined,
+    ]),
+    UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+    Adjust_On: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([faker.string.uuid(), null]),
+        undefined,
+    ]),
+    Created_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Modified_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Start_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    End_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Documents: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Roles: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Effect: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Hierarchy_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Werkingsgebied_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Gebiedengroep_Code: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            null,
+        ]),
+        undefined,
+    ]),
+    Themas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hoofdlijnen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hierarchy_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Werkingsgebied_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Created_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Modified_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Beleidskeuzes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Gebiedsprogrammas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Werkingsgebied: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Area_UUID: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Documents_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Gebiedengroep_Static: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Gebiedsaanwijzingen_Gebieden: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Area_UUID: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    Hoofdlijnen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        UUID: faker.string.uuid(),
+        Name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Public_Revisions: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Module_ID: faker.number.int(),
+        Module_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Module_Status: faker.helpers.arrayElement(
+            Object.values(ModuleStatusCode)
+        ),
+        Module_Object_UUID: faker.string.uuid(),
+        Module_Object_Code: faker.string.alpha({
+            length: { min: 10, max: 20 },
+        }),
+        Module_Object_Status: faker.helpers.arrayElement(
+            Object.values(PublicModuleStatusCode)
+        ),
+        Action: faker.helpers.arrayElement(
+            Object.values(ModuleObjectActionFull)
+        ),
+    })),
+    Next_Version: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                UUID: faker.string.uuid(),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Start_Validity:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Created_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Modified_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Previous_UUID: faker.string.uuid(),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    ObjectStatics: faker.helpers.arrayElement([
+        {
+            Owner_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_2: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_3: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Portfolio_Holder_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Client_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+        },
+        undefined,
+    ]),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingViewObjectLatestResponseMock = (
+    overrideResponse: Partial<Extract<BeleidsuitwerkingFull, object>> = {}
+): BeleidsuitwerkingFull => ({
+    Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+    Code: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 20 } }),
+        undefined,
+    ]),
+    UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+    Adjust_On: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([faker.string.uuid(), null]),
+        undefined,
+    ]),
+    Created_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Modified_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Start_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    End_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Documents: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Roles: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Effect: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Hierarchy_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Werkingsgebied_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Gebiedengroep_Code: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            null,
+        ]),
+        undefined,
+    ]),
+    Themas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hoofdlijnen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hierarchy_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Werkingsgebied_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Created_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Modified_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Beleidskeuzes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Gebiedsprogrammas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Werkingsgebied: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Area_UUID: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Documents_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Gebiedengroep_Static: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Gebiedsaanwijzingen_Gebieden: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Area_UUID: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    Hoofdlijnen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        UUID: faker.string.uuid(),
+        Name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Public_Revisions: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Module_ID: faker.number.int(),
+        Module_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Module_Status: faker.helpers.arrayElement(
+            Object.values(ModuleStatusCode)
+        ),
+        Module_Object_UUID: faker.string.uuid(),
+        Module_Object_Code: faker.string.alpha({
+            length: { min: 10, max: 20 },
+        }),
+        Module_Object_Status: faker.helpers.arrayElement(
+            Object.values(PublicModuleStatusCode)
+        ),
+        Action: faker.helpers.arrayElement(
+            Object.values(ModuleObjectActionFull)
+        ),
+    })),
+    Next_Version: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                UUID: faker.string.uuid(),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Start_Validity:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Created_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Modified_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Previous_UUID: faker.string.uuid(),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    ObjectStatics: faker.helpers.arrayElement([
+        {
+            Owner_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_2: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_3: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Portfolio_Holder_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Client_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+        },
+        undefined,
+    ]),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingGetRelationsListResponseMock =
+    (): ReadRelation[] =>
+        Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => ({
+            Object_ID: faker.number.int(),
+            Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            Description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        }))
+
+export const getBeleidsuitwerkingPostRelationsOverwriteResponseMock = (
+    overrideResponse: Partial<Extract<ResponseOK, object>> = {}
+): ResponseOK => ({
+    message: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingViewGetObjectStaticResponseMock = (
+    overrideResponse: Partial<
+        Extract<BeleidsuitwerkingStaticStatics, object>
+    > = {}
+): BeleidsuitwerkingStaticStatics => ({
+    Owner_1: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Owner_2: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Owner_3: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Portfolio_Holder_1: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Client_1: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingEditObjectStaticResponseMock = (
+    overrideResponse: Partial<Extract<ResponseOK, object>> = {}
+): ResponseOK => ({
+    message: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingPostModulePatchObjectResponseMock = (
+    overrideResponse: Partial<Extract<BeleidsuitwerkingUUID, object>> = {}
+): BeleidsuitwerkingUUID => ({
+    Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+    UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingGetModuleListLineageTreeResponseMock = (
+    overrideResponse: Partial<
+        Extract<PagedResponseBeleidsuitwerkingExtended, object>
+    > = {}
+): PagedResponseBeleidsuitwerkingExtended => ({
+    total: faker.number.int(),
+    offset: faker.number.int(),
+    limit: faker.number.int(),
+    results: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Hierarchy_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Werkingsgebied_Code: faker.string.alpha({
+            length: { min: 10, max: 20 },
+        }),
+        Gebiedengroep_Code: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.string.alpha({ length: { min: 10, max: 20 } }),
+                null,
+            ]),
+            undefined,
+        ]),
+        Themas: Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+        Hoofdlijnen: Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+        Created_By: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+            undefined,
+        ]),
+        Modified_By: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+            undefined,
+        ]),
+        ObjectStatics: faker.helpers.arrayElement([
+            {
+                Owner_1: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Owner_2: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Owner_3: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Portfolio_Holder_1: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Client_1: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            undefined,
+        ]),
+    })),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingViewModuleObjectLatestResponseMock = (
+    overrideResponse: Partial<Extract<BeleidsuitwerkingFull, object>> = {}
+): BeleidsuitwerkingFull => ({
+    Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+    Code: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 20 } }),
+        undefined,
+    ]),
+    UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+    Adjust_On: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([faker.string.uuid(), null]),
+        undefined,
+    ]),
+    Created_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Modified_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Start_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    End_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Documents: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Roles: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Effect: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Hierarchy_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Werkingsgebied_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Gebiedengroep_Code: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            null,
+        ]),
+        undefined,
+    ]),
+    Themas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hoofdlijnen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hierarchy_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Werkingsgebied_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Created_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Modified_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Beleidskeuzes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Gebiedsprogrammas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Werkingsgebied: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Area_UUID: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Documents_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Gebiedengroep_Static: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Gebiedsaanwijzingen_Gebieden: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Area_UUID: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    Hoofdlijnen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        UUID: faker.string.uuid(),
+        Name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Public_Revisions: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Module_ID: faker.number.int(),
+        Module_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Module_Status: faker.helpers.arrayElement(
+            Object.values(ModuleStatusCode)
+        ),
+        Module_Object_UUID: faker.string.uuid(),
+        Module_Object_Code: faker.string.alpha({
+            length: { min: 10, max: 20 },
+        }),
+        Module_Object_Status: faker.helpers.arrayElement(
+            Object.values(PublicModuleStatusCode)
+        ),
+        Action: faker.helpers.arrayElement(
+            Object.values(ModuleObjectActionFull)
+        ),
+    })),
+    Next_Version: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                UUID: faker.string.uuid(),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Start_Validity:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Created_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Modified_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Previous_UUID: faker.string.uuid(),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    ObjectStatics: faker.helpers.arrayElement([
+        {
+            Owner_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_2: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_3: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Portfolio_Holder_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Client_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+        },
+        undefined,
+    ]),
+    ...overrideResponse,
+})
+
+export const getGetModulesObjectBeleidsuitwerkingVersionResponseMock = (
+    overrideResponse: Partial<Extract<BeleidsuitwerkingFull, object>> = {}
+): BeleidsuitwerkingFull => ({
+    Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+    Code: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 20 } }),
+        undefined,
+    ]),
+    UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+    Adjust_On: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([faker.string.uuid(), null]),
+        undefined,
+    ]),
+    Created_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Modified_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Start_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    End_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Documents: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Roles: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Effect: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Hierarchy_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Werkingsgebied_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Gebiedengroep_Code: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            null,
+        ]),
+        undefined,
+    ]),
+    Themas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hoofdlijnen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hierarchy_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Werkingsgebied_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Created_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Modified_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Beleidskeuzes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Gebiedsprogrammas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Werkingsgebied: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Area_UUID: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Documents_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Gebiedengroep_Static: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Gebiedsaanwijzingen_Gebieden: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Area_UUID: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    Hoofdlijnen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        UUID: faker.string.uuid(),
+        Name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Public_Revisions: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Module_ID: faker.number.int(),
+        Module_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Module_Status: faker.helpers.arrayElement(
+            Object.values(ModuleStatusCode)
+        ),
+        Module_Object_UUID: faker.string.uuid(),
+        Module_Object_Code: faker.string.alpha({
+            length: { min: 10, max: 20 },
+        }),
+        Module_Object_Status: faker.helpers.arrayElement(
+            Object.values(PublicModuleStatusCode)
+        ),
+        Action: faker.helpers.arrayElement(
+            Object.values(ModuleObjectActionFull)
+        ),
+    })),
+    Next_Version: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                UUID: faker.string.uuid(),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Start_Validity:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Created_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Modified_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Previous_UUID: faker.string.uuid(),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    ObjectStatics: faker.helpers.arrayElement([
+        {
+            Owner_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_2: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_3: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Portfolio_Holder_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Client_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+        },
+        undefined,
+    ]),
+    ...overrideResponse,
+})
+
+export const getBeleidsuitwerkingGetListActiveModuleObjectsResponseMock =
+    (): ActiveModuleObjectsResponse[] =>
+        Array.from(
+            { length: faker.number.int({ min: 1, max: 10 }) },
+            (_, i) => i + 1
+        ).map(() => ({
+            Module: {
+                Module_ID: faker.number.int(),
+                Closed: faker.datatype.boolean(),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Status: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        {
+                            ID: faker.number.int(),
+                            Module_ID: faker.number.int(),
+                            Status: faker.string.alpha({
+                                length: { min: 10, max: 20 },
+                            }),
+                            Created_Date:
+                                faker.date.past().toISOString().slice(0, 19) +
+                                'Z',
+                            Created_By_UUID: faker.string.uuid(),
+                        },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Module_Manager_1: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Module_Manager_2: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        { UUID: faker.string.uuid() },
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            Module_Object: {
+                Module_ID: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.number.int(), null]),
+                    undefined,
+                ]),
+                UUID: faker.string.uuid(),
+                Modified_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            Action: faker.helpers.arrayElement(
+                Object.values(ModuleObjectActionFull)
+            ),
+        }))
+
+export const getGetRevisionsBeleidsuitwerkingVersionResponseMock = (
+    overrideResponse: Partial<Extract<BeleidsuitwerkingFull, object>> = {}
+): BeleidsuitwerkingFull => ({
+    Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+    Code: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 20 } }),
+        undefined,
+    ]),
+    UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+    Adjust_On: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([faker.string.uuid(), null]),
+        undefined,
+    ]),
+    Created_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Modified_Date: faker.helpers.arrayElement([
+        faker.date.past().toISOString().slice(0, 19) + 'Z',
+        undefined,
+    ]),
+    Start_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    End_Validity: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            null,
+        ]),
+        undefined,
+    ]),
+    Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Documents: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Roles: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Effect: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Hierarchy_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Werkingsgebied_Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    Gebiedengroep_Code: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            null,
+        ]),
+        undefined,
+    ]),
+    Themas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hoofdlijnen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
+    Hierarchy_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Werkingsgebied_Statics: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Created_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Modified_By: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
+        undefined,
+    ]),
+    Beleidskeuzes: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Gebiedsprogrammas: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Werkingsgebied: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                Code: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Adjust_On: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Created_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Modified_Date: faker.helpers.arrayElement([
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Area_UUID: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([faker.string.uuid(), null]),
+                    undefined,
+                ]),
+                Start_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Documents_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Object_ID: faker.number.int(),
+        Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Cached_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Gebiedengroep_Static: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Object_ID: faker.number.int(),
+                Code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Cached_Title: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    Gebiedsaanwijzingen_Gebieden: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Object_ID: faker.helpers.arrayElement([faker.number.int(), undefined]),
+        Code: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+        ]),
+        UUID: faker.helpers.arrayElement([faker.string.uuid(), undefined]),
+        Adjust_On: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Created_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Modified_Date: faker.helpers.arrayElement([
+            faker.date.past().toISOString().slice(0, 19) + 'Z',
+            undefined,
+        ]),
+        Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Area_UUID: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([faker.string.uuid(), null]),
+            undefined,
+        ]),
+        Start_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+        End_Validity: faker.helpers.arrayElement([
+            faker.helpers.arrayElement([
+                faker.date.past().toISOString().slice(0, 19) + 'Z',
+                null,
+            ]),
+            undefined,
+        ]),
+    })),
+    Hoofdlijnen_Statics: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        UUID: faker.string.uuid(),
+        Name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Type: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    })),
+    Public_Revisions: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Module_ID: faker.number.int(),
+        Module_Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        Module_Status: faker.helpers.arrayElement(
+            Object.values(ModuleStatusCode)
+        ),
+        Module_Object_UUID: faker.string.uuid(),
+        Module_Object_Code: faker.string.alpha({
+            length: { min: 10, max: 20 },
+        }),
+        Module_Object_Status: faker.helpers.arrayElement(
+            Object.values(PublicModuleStatusCode)
+        ),
+        Action: faker.helpers.arrayElement(
+            Object.values(ModuleObjectActionFull)
+        ),
+    })),
+    Next_Version: faker.helpers.arrayElement([
+        faker.helpers.arrayElement([
+            {
+                UUID: faker.string.uuid(),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+                Start_Validity:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                End_Validity: faker.helpers.arrayElement([
+                    faker.helpers.arrayElement([
+                        faker.date.past().toISOString().slice(0, 19) + 'Z',
+                        null,
+                    ]),
+                    undefined,
+                ]),
+                Created_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Modified_Date:
+                    faker.date.past().toISOString().slice(0, 19) + 'Z',
+                Previous_UUID: faker.string.uuid(),
+            },
+            null,
+        ]),
+        undefined,
+    ]),
+    ObjectStatics: faker.helpers.arrayElement([
+        {
+            Owner_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_2: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Owner_3: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Portfolio_Holder_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+            Client_1: faker.helpers.arrayElement([
+                faker.helpers.arrayElement([
+                    { UUID: faker.string.uuid() },
+                    null,
+                ]),
+                undefined,
+            ]),
+        },
+        undefined,
+    ]),
+    ...overrideResponse,
+})
+
 export const getDocumentListValidLineagesResponseMock = (
     overrideResponse: Partial<Extract<PagedResponseDocumentBasic, object>> = {}
 ): PagedResponseDocumentBasic => ({
@@ -15753,7 +18291,7 @@ export const getGebiedsaanwijzingViewObjectVersionResponseMock = (
         faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
         undefined,
     ]),
-    Geo_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -15841,7 +18379,7 @@ export const getGebiedsaanwijzingViewObjectLatestResponseMock = (
         faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
         undefined,
     ]),
-    Geo_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -16053,7 +18591,7 @@ export const getGebiedsaanwijzingViewModuleObjectLatestResponseMock = (
         faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
         undefined,
     ]),
-    Geo_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -16141,7 +18679,7 @@ export const getGetModulesObjectGebiedsaanwijzingVersionResponseMock = (
         faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
         undefined,
     ]),
-    Geo_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -16289,7 +18827,7 @@ export const getGetRevisionsGebiedsaanwijzingVersionResponseMock = (
         faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
         undefined,
     ]),
-    Geo_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -16574,6 +19112,41 @@ export const getGebiedsprogrammaViewObjectVersionResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Public_Revisions: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -16714,6 +19287,41 @@ export const getGebiedsprogrammaViewObjectLatestResponseMock = (
         undefined,
     ]),
     Maatregelen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Beleidsuitwerkingen: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -17088,6 +19696,41 @@ export const getGebiedsprogrammaViewModuleObjectLatestResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Public_Revisions: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -17228,6 +19871,41 @@ export const getGetModulesObjectGebiedsprogrammasVersionResponseMock = (
         undefined,
     ]),
     Maatregelen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Beleidsuitwerkingen: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -17462,6 +20140,41 @@ export const getGetRevisionsGebiedsprogrammaVersionResponseMock = (
         undefined,
     ]),
     Maatregelen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
+    Beleidsuitwerkingen: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -21463,6 +24176,41 @@ export const getVerplichtProgrammaViewObjectVersionResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Hierarchy_Children: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -21480,7 +24228,7 @@ export const getVerplichtProgrammaViewObjectVersionResponseMock = (
             undefined,
         ]),
     })),
-    Maatregelen_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -21734,6 +24482,41 @@ export const getVerplichtProgrammaViewObjectLatestResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Hierarchy_Children: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -21751,7 +24534,7 @@ export const getVerplichtProgrammaViewObjectLatestResponseMock = (
             undefined,
         ]),
     })),
-    Maatregelen_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -22025,7 +24808,7 @@ export const getVerplichtProgrammaGetModuleListLineageTreeResponseMock = (
             faker.helpers.arrayElement([{ UUID: faker.string.uuid() }, null]),
             undefined,
         ]),
-        Maatregelen_Statics: Array.from(
+        Target_Codes_Statics: Array.from(
             { length: faker.number.int({ min: 1, max: 10 }) },
             (_, i) => i + 1
         ).map(() => ({
@@ -22186,6 +24969,41 @@ export const getVerplichtProgrammaViewModuleObjectLatestResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Hierarchy_Children: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -22203,7 +25021,7 @@ export const getVerplichtProgrammaViewModuleObjectLatestResponseMock = (
             undefined,
         ]),
     })),
-    Maatregelen_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -22457,6 +25275,41 @@ export const getGetModulesObjectVerplichtProgrammaVersionResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Hierarchy_Children: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -22474,7 +25327,7 @@ export const getGetModulesObjectVerplichtProgrammaVersionResponseMock = (
             undefined,
         ]),
     })),
-    Maatregelen_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
@@ -22788,6 +25641,41 @@ export const getGetRevisionsVerplichtProgrammaVersionResponseMock = (
             undefined,
         ]),
     })),
+    Beleidsuitwerkingen: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+    ).map(() => ({
+        Relation: faker.helpers.arrayElement([
+            {
+                Object_ID: faker.number.int(),
+                Object_Type: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+                Description: faker.string.alpha({
+                    length: { min: 10, max: 20 },
+                }),
+            },
+            undefined,
+        ]),
+        Object: faker.helpers.arrayElement([
+            {
+                Object_Type: faker.helpers.arrayElement([
+                    faker.string.alpha({ length: { min: 10, max: 20 } }),
+                    undefined,
+                ]),
+                Object_ID: faker.helpers.arrayElement([
+                    faker.number.int(),
+                    undefined,
+                ]),
+                UUID: faker.helpers.arrayElement([
+                    faker.string.uuid(),
+                    undefined,
+                ]),
+                Title: faker.string.alpha({ length: { min: 10, max: 20 } }),
+            },
+            undefined,
+        ]),
+    })),
     Hierarchy_Children: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
@@ -22805,7 +25693,7 @@ export const getGetRevisionsVerplichtProgrammaVersionResponseMock = (
             undefined,
         ]),
     })),
-    Maatregelen_Statics: Array.from(
+    Target_Codes_Statics: Array.from(
         { length: faker.number.int({ min: 1, max: 10 }) },
         (_, i) => i + 1
     ).map(() => ({
