@@ -1,8 +1,7 @@
 import axios, { AxiosRequestConfig } from 'axios'
 
+import { appConfig } from '@/utils/appConfig'
 import generateQueryString from '@/utils/queryString'
-
-import { Environment } from './instance'
 
 export interface Feature {
     id: string
@@ -20,7 +19,7 @@ export interface FeatureCollection {
 }
 
 const api_version = '1.3.0'
-export const geoserverBaseURL = `${import.meta.env.VITE_GEOSERVER_API_URL}/geoserver/omgevingsbeleid_werkingsgebieden`
+export const geoserverBaseURL = `${appConfig.geoserverUrl}/geoserver/omgevingsbeleid_werkingsgebieden`
 
 // https://geo-omgevingsbeleid-test.azurewebsites.net/OMGEVINGSBELEID/wms?service=WMS&version=1.1.0&request=GetMap&layers=OMGEVINGSBELEID%3AWerkingsgebieden&bbox=43662.62000000104%2C406692.0%2C138647.9990000017%2C483120.0&width=768&height=617&srs=EPSG%3A28992&format=application/openlayers
 
@@ -98,15 +97,11 @@ const generateImageUrl = (symbol: string) => {
 
     const path = generateQueryString(params)
 
-    return `${
-        import.meta.env.VITE_GEOSERVER_API_URL
-    }/geoserver/omgevingsbeleid_werkingsgebieden/wms?${path}`
+    return `${appConfig.geoserverUrl}/geoserver/omgevingsbeleid_werkingsgebieden/wms?${path}`
 }
 
 const getGeoserverLayer = (isSource?: boolean): string => {
-    const environment = import.meta.env.VITE_API_ENV as Environment
-
-    switch (environment) {
+    switch (appConfig.environment) {
         case 'dev':
             if (isSource)
                 return 'omgevingsbeleid_werkingsgebieden:Werkingsgebieden_dev_input_geo'

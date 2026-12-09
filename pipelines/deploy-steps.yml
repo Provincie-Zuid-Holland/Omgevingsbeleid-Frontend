@@ -1,0 +1,164 @@
+# =============================================================================
+# pipelines/deploy-steps.yml (FE)
+# Deploy steps for one environment: the build output to the $web container of
+# the storage account. Inserted into the Deploy job by
+# cicd-templates/release-env.yml. Storage account, APP_ENV and API URL are passed
+# per environment by the entry pipeline; GEOSERVER_URL comes from
+# VITE_GEOSERVER_API_URL in the variable group vg-poc-ob-fe.
+#
+# Upload order (the site is never empty and never half updated):
+#   1. assets (everything except the no-cache files), with a long cache
+#   2. no-cache files (index.html and the like), last: this is the switch-over moment
+#   3. clean up stale blobs
+#
+# Authentication uses the service connection (--auth-mode login). The service
+# principal needs the role 'Storage Blob Data Contributor' on the storage
+# account. No keys or SAS tokens are used.
+#
+# Runtime config: config.js is generated from the parameters of the
+# environment (appEnv, apiBaseUrl) and the variable group (geoserver URL). It replaces
+# the empty config.js of the build. It is uploaded with the no-cache files.
+#
+# Open point: CDN purge is deliberately not included yet. Thanks to no-cache on
+# index.html and config.js it may not be needed, but that depends on the CDN
+# configuration (the old pipeline purged "/*" on Prod).
+# =============================================================================
+
+parameters:
+    - name: azureSubscription
+      type: string
+    # Per environment, passed by the entry pipeline.
+    - name: storageAccount
+      type: string
+    - name: appEnv
+      type: string
+    - name: apiBaseUrl
+      type: string
+    # Files that must never be cached (space-separated, find -name patterns).
+    - name: noCachePatterns
+      type: string
+      default: "*.html *.webmanifest config.js"
+    - name: noCacheControl
+      type: string
+      default: "no-cache, max-age=0, must-revalidate"
+    # Do not use 'immutable' unless the file names contain a hash.
+    - name: assetCacheControl
+      type: string
+      default: "public, max-age=86400"
+
+steps:
+    - script: rm -rf "$(Pipeline.Workspace)/app"
+      displayName: "Clean artifact workspace"
+
+    - download: current
+      artifact: app
+
+    # Runtime config for this environment.
+    # APP_ENV is dev, test, acc or main (the frontend calls production 'main').
+    - bash: |
+          set -euo pipefail
+          : "${APP_ENV:?APP_ENV is missing}"
+          : "${API_BASE_URL:?API_BASE_URL is missing}"
+          : "${GEOSERVER_URL:?VITE_GEOSERVER_API_URL is missing in vg-poc-ob-fe}"
+          python3 - "$(Pipeline.Workspace)/app/config.js" <<'PY'
+          import json, os, sys
+          config = {
+              "environment": os.environ["APP_ENV"],
+              "apiUrl": os.environ["API_BASE_URL"],
+              "geoserverUrl": os.environ["GEOSERVER_URL"],
+          }
+          open(sys.argv[1], "w", encoding="utf-8").write(
+              "window.__APP_CONFIG__ = " + json.dumps(config, indent=2) + "\n"
+          )
+          PY
+          cat "$(Pipeline.Workspace)/app/config.js"
+      displayName: "Write runtime config (config.js)"
+      env:
+          APP_ENV: ${{ parameters.appEnv }}
+          API_BASE_URL: ${{ parameters.apiBaseUrl }}
+          GEOSERVER_URL: $(VITE_GEOSERVER_API_URL)
+
+    - task: AzureCLI@2
+      displayName: "Deploy FE to Blob Storage ($web)"
+      env:
+          STORAGE_ACCOUNT: ${{ parameters.storageAccount }}
+          NO_CACHE_PATTERNS: ${{ parameters.noCachePatterns }}
+          NO_CACHE_CONTROL: ${{ parameters.noCacheControl }}
+          ASSET_CACHE_CONTROL: ${{ parameters.assetCacheControl }}
+      inputs:
+          azureSubscription: ${{ parameters.azureSubscription }}
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+              set -euo pipefail
+
+              SRC="$(Pipeline.Workspace)/app"
+              CONTAINER='$web'
+
+              : "${STORAGE_ACCOUNT:?storageAccount parameter is missing}"
+
+              # Prevents an empty or wrong artifact from emptying the site.
+              [ -f "$SRC/index.html" ] || { echo "##vso[task.logissue type=error]index.html is missing in $SRC"; exit 1; }
+
+              echo "Deploying to $STORAGE_ACCOUNT/$CONTAINER"
+
+              # Split the build output into assets and no-cache files.
+              WORK="$(mktemp -d)"
+              mkdir -p "$WORK/assets" "$WORK/pages"
+
+              set -f  # do not let the shell expand the patterns
+              NAME_ARGS=()
+              for pattern in $NO_CACHE_PATTERNS; do
+                  NAME_ARGS+=( -o -name "$pattern" )
+              done
+              set +f
+              NAME_ARGS=( "${NAME_ARGS[@]:1}" )  # drop the first -o
+
+              ( cd "$SRC" && find . -type f ! \( "${NAME_ARGS[@]}" \) -exec cp --parents {} "$WORK/assets" \; )
+              ( cd "$SRC" && find . -type f \( "${NAME_ARGS[@]}" \) -exec cp --parents {} "$WORK/pages" \; )
+
+              echo "1/3 Uploading assets"
+              az storage blob upload-batch \
+                  --auth-mode login \
+                  --account-name "$STORAGE_ACCOUNT" \
+                  --destination "$CONTAINER" \
+                  --source "$WORK/assets" \
+                  --content-cache-control "$ASSET_CACHE_CONTROL" \
+                  --overwrite true
+
+              echo "2/3 Uploading no-cache files"
+              az storage blob upload-batch \
+                  --auth-mode login \
+                  --account-name "$STORAGE_ACCOUNT" \
+                  --destination "$CONTAINER" \
+                  --source "$WORK/pages" \
+                  --content-cache-control "$NO_CACHE_CONTROL" \
+                  --overwrite true
+
+              echo "3/3 Cleaning up stale blobs"
+              ( cd "$SRC" && find . -type f | sed 's|^\./||' | sort ) > "$WORK/expected.txt"
+              az storage blob list \
+                  --auth-mode login \
+                  --account-name "$STORAGE_ACCOUNT" \
+                  --container-name "$CONTAINER" \
+                  --query "[].name" \
+                  --output tsv | tr -d '\r' | sort > "$WORK/actual.txt"
+
+              comm -13 "$WORK/expected.txt" "$WORK/actual.txt" | while IFS= read -r blob; do
+                  [ -z "$blob" ] && continue
+                  echo "Deleting: $blob"
+                  az storage blob delete \
+                      --auth-mode login \
+                      --account-name "$STORAGE_ACCOUNT" \
+                      --container-name "$CONTAINER" \
+                      --name "$blob"
+              done
+
+              echo "Done. Checking index.html:"
+              az storage blob show \
+                  --auth-mode login \
+                  --account-name "$STORAGE_ACCOUNT" \
+                  --container-name "$CONTAINER" \
+                  --name index.html \
+                  --query "{cacheControl: properties.contentSettings.cacheControl, contentType: properties.contentSettings.contentType}" \
+                  --output json

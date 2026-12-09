@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html lang="nl" class="scroll-smooth">
     <head>
+        <!-- Runtime configuration, written per environment at deploy time -->
+        <script src="/config.js"></script>
+
         <!-- Google tag (gtag.js) -->
         <script>
-            const environment = '%VITE_API_ENV%'
+            const environment =
+                (window.__APP_CONFIG__ && window.__APP_CONFIG__.environment) ||
+                '%VITE_API_ENV%'
 
             // Only load Google Tag script and initialize on the 'main' environment
             if (environment === 'main') {

@@ -1,12 +1,13 @@
 import axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import qs from 'qs'
 
+import { appConfig } from '@/utils/appConfig'
 import getApiUrl from '@/utils/getApiUrl'
 import { handleHttpError } from '@/utils/handleHttpError'
 
-export type Environment = 'dev' | 'test' | 'acc' | 'main'
+export type { Environment } from '@/utils/appConfig'
 
-const environment = import.meta.env.VITE_API_ENV as Environment
+const environment = appConfig.environment
 
 export const getAccessToken = () =>
     localStorage.getItem(import.meta.env.VITE_KEY_API_ACCESS_TOKEN || '')

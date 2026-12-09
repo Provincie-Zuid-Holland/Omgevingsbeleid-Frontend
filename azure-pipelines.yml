@@ -1,148 +1,209 @@
+# =============================================================================
+# azure-pipelines.yml (Omgevingsbeleid-Frontend)
+# Frontend pipeline: CI, Dev, Test and release to Acc and Prod
+#
+# Same setup as the pipeline of Omgevingsbeleid-API. One build serves every
+# environment: the environment specific values are written into config.js at
+# deploy time (see pipelines/deploy-steps.yml and src/utils/appConfig.ts).
+#
+#   1. Build (audit, build, artifact) on all triggers
+#   2. Deploy its own build:
+#        main       →  Dev (automatic) → Done Dev, Gate → Test
+#        tag v*     →  Gate → Acc → Done Acc, Gate → Prod
+#        release     →  Gate → Acc → Done Acc, Gate → Prod
+#      Per environment: [Done previous environment] → release notes → Gate → deploy →
+#      build tag and work item comments (see cicd-templates/release-env.yml)
+#
+# A release to Acc and Prod starts with a tag (e.g. v1.4.0) on a commit that has
+# been deployed to Test. Merging a branch such as release-30-10-2026 into the branch "release" also starts this release.
+# Every run on main waits at the Done of Dev, the first approval after the
+# automatic Dev deploy: approve only the newest one and ignore the rest,
+# which expire on their own.
+#
+# The environments (<prefix>-Dev/Test/Acc/Prod) are shared with the backend
+# pipeline. Working agreement: deploy the BE first, keep API changes backward
+# compatible.
+#
+# Required: Pipeline → Settings → allow scripts access to the OAuth token.
+# =============================================================================
+
+# Temporary: during the PoC the branches carry the prefix poc2.0/. Switch back to
+# "main" and "release" here and in the branch conditions below (search: poc2.0/).
 trigger:
     branches:
         include:
-            - dev
-            - test
-            - acc
-            - main
+            - 'poc2.0/main'
+            - 'poc2.0/release'
+    tags:
+        include:
+            - 'v*'
+
+resources:
+    repositories:
+        - repository: templates
+          type: git # for GitHub: type: github + endpoint
+          name: Omgevingsbeleid/Omgevingsbeleid-pipelines
+          ref: refs/heads/main
+
+# With multiple runs waiting on the same environment only the newest continues
+# (works together with the Exclusive Lock check on the target environment).
+lockBehavior: runLatest
 
 pool:
-    name: 'PZH-Ubuntu-Agent'
+    name: 'PZH-Agent'
 
 variables:
-    VITE_API_ENV: $(Build.SourceBranchName)
-    YARN_CACHE_FOLDER: $(Pipeline.Workspace)/.yarn/cache
+    nodeVersion: '22.x'
+    buildOutputDir: 'build' # build.outDir in vite.config.ts
+    environmentPrefix: 'POC2' # temp for testing, e.g. Test → POC2-Test
+    # Who may approve per environment: Azure DevOps groups (see ManualValidation@1).
+    # Group membership is managed in Azure DevOps, so no people are named here.
+    # The list of an environment applies to its Gate (approval to deploy) and to
+    # the Done after it (approval to start the next environment). Dev has no
+    # Gate, so approversDev only applies to the Done after Dev.
+    approversDev: 'Approvers-DEV'
+    approversTest: 'Approvers-TEST'
+    approversAcc: 'Approvers-ACC'
+    approversProd: 'Approvers-PROD'
+
+parameters:
+    - name: deployEnvironment
+      displayName: 'Manual Dev-deploy'
+      type: string
+      default: none
+      values: [none, dev]
 
 stages:
     - stage: Build
-      displayName: Build and test application
+      displayName: 'Build: validate + artifact'
+      variables:
+          # Build-time values that are the same on every environment (VITE_KEY_*, VITE_GTAG_ID, ...)
+          - group: vg-poc-ob-fe
       jobs:
-          - job: Build
-            displayName: Install, test and build
+          - job: Package
+            displayName: 'Audit, build & artifact'
             steps:
-                - task: Cache@2
-                  displayName: Cache Yarn
-                  inputs:
-                      key: 'yarn | "$(Agent.OS)" | yarn.lock'
-                      restoreKeys: |
-                          yarn | "$(Agent.OS)"
-                      path: $(YARN_CACHE_FOLDER)
+                - checkout: self
+                  clean: true
 
                 - task: NodeTool@0
-                  displayName: Install Node.js
+                  displayName: 'Set Node $(nodeVersion)'
                   inputs:
-                      versionSpec: '22.x'
+                      versionSpec: '$(nodeVersion)'
 
                 - script: |
                       corepack enable
-                      yarn config set cacheFolder $(YARN_CACHE_FOLDER)
-                  displayName: Enable Corepack and configure Yarn cache
-
-                - script: yarn --immutable
-                  displayName: Install dependencies
+                      yarn --immutable
+                  displayName: 'Install dependencies'
 
                 - script: yarn test:no-watch
-                  displayName: Run tests
-                  condition: ne(variables['Build.SourceBranchName'], 'main')
+                  displayName: 'Run tests'
 
-                - script: yarn test:coverage
-                  displayName: Run tests with coverage
-                  condition: eq(variables['Build.SourceBranchName'], 'main')
+                - script: yarn npm audit --environment production || true
+                  displayName: 'Security scan (SCA: yarn npm audit)'
 
-                - task: PublishCodeCoverageResults@2
-                  displayName: Publish code coverage
-                  condition: eq(variables['Build.SourceBranchName'], 'main')
-                  inputs:
-                      summaryFileLocation: '$(System.DefaultWorkingDirectory)/coverage/cobertura-coverage.xml'
+                - script: yarn build
+                  displayName: 'Build'
+                  env:
+                      NODE_OPTIONS: --max_old_space_size=4096
 
-                - script: yarn build:css
-                  displayName: Build CSS
+                - publish: $(Build.SourcesDirectory)/$(buildOutputDir)
+                  artifact: app
+                  displayName: 'Publish artifact'
 
-                - script: yarn typecheck
-                  displayName: Type check
-
-                - script: yarn build:app
-                  displayName: Build application
-
-                - task: PublishBuildArtifacts@1
-                  displayName: Publish build artifact
-                  inputs:
-                      PathtoPublish: $(Build.SourcesDirectory)/build
-                      ArtifactName: BuildedApp_$(Build.BuildId)
-
-    - stage: Dev
-      displayName: Dev deploy
+    - stage: Deploy_dev
+      displayName: 'Deploy Dev'
       dependsOn: Build
-      condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'dev'))
+      condition: >
+          and(
+            in(dependencies.Build.result, 'Succeeded', 'SucceededWithIssues'),
+            or(
+              eq(variables['Build.SourceBranch'], 'refs/heads/poc2.0/main'),
+              and(eq(variables['Build.Reason'], 'Manual'), eq('${{ parameters.deployEnvironment }}', 'dev'))
+            )
+          )
+      variables:
+          - group: vg-poc-ob-fe
       jobs:
-          - deployment: DevDeploy
-            displayName: Dev deploy
-            pool:
-                name: 'PZH-Agent'
-            environment: Dev
+          - deployment: Dev
+            displayName: 'Dev deployment'
+            environment: ${{ variables.environmentPrefix }}-Dev
             strategy:
                 runOnce:
                     deploy:
                         steps:
-                            - template: azure-file-copy.yml
+                            - template: pipelines/deploy-steps.yml@self
                               parameters:
-                                  storageName: obfrontenddev
+                                  azureSubscription: app-omgevingsbeleid-ont
+                                  storageAccount: omgevingsbeleidontst
+                                  appEnv: dev
+                                  apiBaseUrl: https://omgevingsbeleid-ont-site.azurewebsites.net
 
-    - stage: Test
-      displayName: Test deploy
-      dependsOn: Build
-      condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'test'))
-      jobs:
-          - deployment: TestDeploy
-            displayName: Test deploy
-            pool:
-                name: 'PZH-Agent'
-            environment: Test
-            strategy:
-                runOnce:
-                    deploy:
-                        steps:
-                            - template: azure-file-copy.yml
-                              parameters:
-                                  storageName: obfrontendtest
+                            - script: |
+                                  echo "##vso[build.addbuildtag]deployed-dev-$(date +%Y%m%d)"
+                                  echo "DEV FE: $(date -u +%Y-%m-%dT%H:%M:%SZ) | $(Build.SourceBranchName)"
+                              displayName: 'Log deployment timestamp'
 
-    - stage: Acc
-      displayName: Acc deploy
-      dependsOn: Build
-      condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'acc'))
-      jobs:
-          - deployment: AccDeploy
-            displayName: Acc deploy
-            pool:
-                name: 'PZH-Agent'
-            environment: Acc
-            strategy:
-                runOnce:
-                    deploy:
-                        steps:
-                            - template: azure-file-copy.yml
-                              parameters:
-                                  storageName: obfrontendacc
+    # =========================================================================
+    # Test, Acc and Prod
+    #   main            Dev → Done Dev, Gate → Test
+    #   tag v*, release  Gate → Acc → Done Acc, Gate → Prod
+    # =========================================================================
 
-    - stage: Prod
-      displayName: Prod deploy
-      dependsOn: Build
-      condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'main'))
-      jobs:
-          - deployment: ProdDeploy
-            displayName: Prod deploy
-            pool:
-                name: 'PZH-Agent'
-            environment: Prod
-            strategy:
-                runOnce:
-                    deploy:
-                        steps:
-                            - template: azure-file-copy.yml
-                              parameters:
-                                  storageName: obfrontendprod
+    # Test follows Dev (Done Dev, then the Test Gate) and is only offered on main.
+    # Per push, approve only the newest run, the rest expires on its own.
+    - ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/poc2.0/main') }}:
+          - template: cicd-templates/release-env.yml@templates
+            parameters:
+                env: test
+                previousEnv: dev
+                component: FE
+                environmentPrefix: ${{ variables.environmentPrefix }}
+                approvers: ${{ variables.approversTest }}
+                previousApprovers: ${{ variables.approversDev }}
+                allowSelfApproval: true
+                variableGroup: vg-poc-ob-fe
+                deploySteps:
+                    - template: pipelines/deploy-steps.yml@self
+                      parameters:
+                          azureSubscription: app-omgevingsbeleid-tst
+                          storageAccount: omgevingsbeleidtstst
+                          appEnv: test
+                          apiBaseUrl: https://omgevingsbeleid-tst-site.azurewebsites.net
 
-                            - template: azure-purge-cdn.yml
-                              parameters:
-                                  name: obzhprod
-                                  profileName: dta-obfrontendprod-cdn
+    # Acc and Prod: triggered by a tag (v*) or the release branch.
+    - ${{ if or(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'), eq(variables['Build.SourceBranch'], 'refs/heads/poc2.0/release')) }}:
+          - template: cicd-templates/release-env.yml@templates
+            parameters:
+                env: acc
+                component: FE
+                environmentPrefix: ${{ variables.environmentPrefix }}
+                approvers: ${{ variables.approversAcc }}
+                allowSelfApproval: true
+                variableGroup: vg-poc-ob-fe
+                deploySteps:
+                    - template: pipelines/deploy-steps.yml@self
+                      parameters:
+                          azureSubscription: app-omgevingsbeleid-acc
+                          storageAccount: omgevingsbeleidaccst
+                          appEnv: acc
+                          apiBaseUrl: https://omgevingsbeleid-acc-site.azurewebsites.net
+
+    - ${{ if or(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'), eq(variables['Build.SourceBranch'], 'refs/heads/poc2.0/release')) }}:
+          - template: cicd-templates/release-env.yml@templates
+            parameters:
+                env: prod
+                previousEnv: acc
+                component: FE
+                environmentPrefix: ${{ variables.environmentPrefix }}
+                approvers: ${{ variables.approversProd }}
+                previousApprovers: ${{ variables.approversAcc }}
+                allowSelfApproval: true
+                variableGroup: vg-poc-ob-fe
+                deploySteps:
+                    - template: pipelines/deploy-steps.yml@self
+                      parameters:
+                          azureSubscription: app-omgevingsbeleid-rg
+                          storageAccount: omgevingsbeleidprdst
+                          appEnv: main
+                          apiBaseUrl: https://omgevingsbeleid-prd-site.azurewebsites.net
