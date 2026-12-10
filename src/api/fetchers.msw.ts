@@ -65,6 +65,18 @@ import {
     getBeleidsregelViewModuleObjectLatestResponseMock,
     getBeleidsregelViewObjectLatestResponseMock,
     getBeleidsregelViewObjectVersionResponseMock,
+    getBeleidsuitwerkingEditObjectStaticResponseMock,
+    getBeleidsuitwerkingGetListActiveModuleObjectsResponseMock,
+    getBeleidsuitwerkingGetModuleListLineageTreeResponseMock,
+    getBeleidsuitwerkingGetRelationsListResponseMock,
+    getBeleidsuitwerkingListValidLineagesResponseMock,
+    getBeleidsuitwerkingListValidLineageTreeResponseMock,
+    getBeleidsuitwerkingPostModulePatchObjectResponseMock,
+    getBeleidsuitwerkingPostRelationsOverwriteResponseMock,
+    getBeleidsuitwerkingViewGetObjectStaticResponseMock,
+    getBeleidsuitwerkingViewModuleObjectLatestResponseMock,
+    getBeleidsuitwerkingViewObjectLatestResponseMock,
+    getBeleidsuitwerkingViewObjectVersionResponseMock,
     getDocumentEditObjectStaticResponseMock,
     getDocumentGetListActiveModuleObjectsResponseMock,
     getDocumentGetModuleListLineageTreeResponseMock,
@@ -122,6 +134,7 @@ import {
     getGetModulesObjectBeleidsdoelVersionResponseMock,
     getGetModulesObjectBeleidskeuzeVersionResponseMock,
     getGetModulesObjectBeleidsregelVersionResponseMock,
+    getGetModulesObjectBeleidsuitwerkingVersionResponseMock,
     getGetModulesObjectDocumentVersionResponseMock,
     getGetModulesObjectGebiedengroepVersionResponseMock,
     getGetModulesObjectGebiedsaanwijzingVersionResponseMock,
@@ -136,6 +149,7 @@ import {
     getGetRevisionsBeleidsdoelVersionResponseMock,
     getGetRevisionsBeleidskeuzeVersionResponseMock,
     getGetRevisionsBeleidsregelVersionResponseMock,
+    getGetRevisionsBeleidsuitwerkingVersionResponseMock,
     getGetRevisionsDocumentVersionResponseMock,
     getGetRevisionsGebiedengroepVersionResponseMock,
     getGetRevisionsGebiedsaanwijzingVersionResponseMock,
@@ -334,6 +348,9 @@ import type {
     BeleidsregelFull,
     BeleidsregelStaticStatics,
     BeleidsregelUUID,
+    BeleidsuitwerkingFull,
+    BeleidsuitwerkingStaticStatics,
+    BeleidsuitwerkingUUID,
     DocumentFull,
     DocumentStaticStatics,
     DocumentUUID,
@@ -378,6 +395,8 @@ import type {
     PagedResponseBeleidskeuzeExtended,
     PagedResponseBeleidsregelBasic,
     PagedResponseBeleidsregelExtended,
+    PagedResponseBeleidsuitwerkingBasic,
+    PagedResponseBeleidsuitwerkingExtended,
     PagedResponseDocumentBasic,
     PagedResponseDocumentExtended,
     PagedResponseGebiedBasic,
@@ -393,9 +412,9 @@ import type {
     PagedResponseMaatregelBasic,
     PagedResponseMaatregelExtended,
     PagedResponseModule,
-    PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseNationaalBelangBasic,
-    PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseProgrammaAlgemeenBasic,
     PagedResponseProgrammaAlgemeenExtended,
     PagedResponsePublication,
@@ -410,7 +429,7 @@ import type {
     PagedResponsePublicationTemplate,
     PagedResponsePublicationVersionShort,
     PagedResponsePublicModuleShort,
-    PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseStorageFileBasic,
     PagedResponseUnifiedPackage,
     PagedResponseUser,
@@ -624,6 +643,20 @@ export {
     getGetModulesObjectBeleidsregelVersionResponseMock,
     getBeleidsregelGetListActiveModuleObjectsResponseMock,
     getGetRevisionsBeleidsregelVersionResponseMock,
+    getBeleidsuitwerkingListValidLineagesResponseMock,
+    getBeleidsuitwerkingListValidLineageTreeResponseMock,
+    getBeleidsuitwerkingViewObjectVersionResponseMock,
+    getBeleidsuitwerkingViewObjectLatestResponseMock,
+    getBeleidsuitwerkingGetRelationsListResponseMock,
+    getBeleidsuitwerkingPostRelationsOverwriteResponseMock,
+    getBeleidsuitwerkingViewGetObjectStaticResponseMock,
+    getBeleidsuitwerkingEditObjectStaticResponseMock,
+    getBeleidsuitwerkingPostModulePatchObjectResponseMock,
+    getBeleidsuitwerkingGetModuleListLineageTreeResponseMock,
+    getBeleidsuitwerkingViewModuleObjectLatestResponseMock,
+    getGetModulesObjectBeleidsuitwerkingVersionResponseMock,
+    getBeleidsuitwerkingGetListActiveModuleObjectsResponseMock,
+    getGetRevisionsBeleidsuitwerkingVersionResponseMock,
     getDocumentListValidLineagesResponseMock,
     getDocumentListValidLineageTreeResponseMock,
     getDocumentViewObjectVersionResponseMock,
@@ -1473,12 +1506,12 @@ export const getModulesGetModuleSnapshotMockHandler = (
 
 export const getModulesGetListModuleObjectsMockHandler = (
     overrideResponse?:
-        | PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
+        | PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
         | ((
               info: Parameters<Parameters<typeof http.get>[1]>[0]
           ) =>
-              | Promise<PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>
-              | PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic),
+              | Promise<PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>
+              | PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic),
     options?: RequestHandlerOptions
 ) => {
     return http.get(
@@ -1597,12 +1630,12 @@ export const getObjectsViewObjectCountsMockHandler = (
 
 export const getObjectsDoListAllLatestMockHandler = (
     overrideResponse?:
-        | PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
+        | PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
         | ((
               info: Parameters<Parameters<typeof http.get>[1]>[0]
           ) =>
-              | Promise<PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>
-              | PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic),
+              | Promise<PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>
+              | PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic),
     options?: RequestHandlerOptions
 ) => {
     return http.get(
@@ -3028,12 +3061,12 @@ export const getPublicationsPostEditPublicationMockHandler = (
 
 export const getSearchGetSearchMockHandler = (
     overrideResponse?:
-        | PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
+        | PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
         | ((
               info: Parameters<Parameters<typeof http.post>[1]>[0]
           ) =>
-              | Promise<PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>
-              | PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic),
+              | Promise<PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>
+              | PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic),
     options?: RequestHandlerOptions
 ) => {
     return http.post(
@@ -4754,6 +4787,352 @@ export const getGetRevisionsBeleidsregelVersionMockHandler = (
                         ? await overrideResponse(info)
                         : overrideResponse
                     : getGetRevisionsBeleidsregelVersionResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingListValidLineagesMockHandler = (
+    overrideResponse?:
+        | PagedResponseBeleidsuitwerkingBasic
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) =>
+              | Promise<PagedResponseBeleidsuitwerkingBasic>
+              | PagedResponseBeleidsuitwerkingBasic),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/beleidsuitwerkingen/valid',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingListValidLineagesResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingListValidLineageTreeMockHandler = (
+    overrideResponse?:
+        | PagedResponseBeleidsuitwerkingBasic
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) =>
+              | Promise<PagedResponseBeleidsuitwerkingBasic>
+              | PagedResponseBeleidsuitwerkingBasic),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/beleidsuitwerkingen/valid/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingListValidLineageTreeResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingViewObjectVersionMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingFull
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) => Promise<BeleidsuitwerkingFull> | BeleidsuitwerkingFull),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/beleidsuitwerkingen/version/:objectUuid',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingViewObjectVersionResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingViewObjectLatestMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingFull
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) => Promise<BeleidsuitwerkingFull> | BeleidsuitwerkingFull),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/beleidsuitwerkingen/latest/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingViewObjectLatestResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingGetRelationsListMockHandler = (
+    overrideResponse?:
+        | ReadRelation[]
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) => Promise<ReadRelation[]> | ReadRelation[]),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/beleidsuitwerkingen/relations/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingGetRelationsListResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingPostRelationsOverwriteMockHandler = (
+    overrideResponse?:
+        | ResponseOK
+        | ((
+              info: Parameters<Parameters<typeof http.put>[1]>[0]
+          ) => Promise<ResponseOK> | ResponseOK),
+    options?: RequestHandlerOptions
+) => {
+    return http.put(
+        '*/beleidsuitwerkingen/relations/:lineageId',
+        async (info: Parameters<Parameters<typeof http.put>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingPostRelationsOverwriteResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingViewGetObjectStaticMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingStaticStatics
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) =>
+              | Promise<BeleidsuitwerkingStaticStatics>
+              | BeleidsuitwerkingStaticStatics),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/beleidsuitwerking/static/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingViewGetObjectStaticResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingEditObjectStaticMockHandler = (
+    overrideResponse?:
+        | ResponseOK
+        | ((
+              info: Parameters<Parameters<typeof http.post>[1]>[0]
+          ) => Promise<ResponseOK> | ResponseOK),
+    options?: RequestHandlerOptions
+) => {
+    return http.post(
+        '*/beleidsuitwerking/static/:lineageId',
+        async (info: Parameters<Parameters<typeof http.post>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingEditObjectStaticResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingPostModulePatchObjectMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingUUID
+        | ((
+              info: Parameters<Parameters<typeof http.patch>[1]>[0]
+          ) => Promise<BeleidsuitwerkingUUID> | BeleidsuitwerkingUUID),
+    options?: RequestHandlerOptions
+) => {
+    return http.patch(
+        '*/modules/:moduleId/object/beleidsuitwerking/:lineageId',
+        async (info: Parameters<Parameters<typeof http.patch>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingPostModulePatchObjectResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingGetModuleListLineageTreeMockHandler = (
+    overrideResponse?:
+        | PagedResponseBeleidsuitwerkingExtended
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) =>
+              | Promise<PagedResponseBeleidsuitwerkingExtended>
+              | PagedResponseBeleidsuitwerkingExtended),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/modules/:moduleId/object/beleidsuitwerking/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingGetModuleListLineageTreeResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingViewModuleObjectLatestMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingFull
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) => Promise<BeleidsuitwerkingFull> | BeleidsuitwerkingFull),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/modules/:moduleId/object/beleidsuitwerking/latest/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingViewModuleObjectLatestResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getGetModulesObjectBeleidsuitwerkingVersionMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingFull
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) => Promise<BeleidsuitwerkingFull> | BeleidsuitwerkingFull),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/modules/:moduleId/object/beleidsuitwerking/version/:objectUuid',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getGetModulesObjectBeleidsuitwerkingVersionResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getBeleidsuitwerkingGetListActiveModuleObjectsMockHandler = (
+    overrideResponse?:
+        | ActiveModuleObjectsResponse[]
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) =>
+              | Promise<ActiveModuleObjectsResponse[]>
+              | ActiveModuleObjectsResponse[]),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/modules/objects/beleidsuitwerking/active/:lineageId',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getBeleidsuitwerkingGetListActiveModuleObjectsResponseMock(),
+                { status: 200 }
+            )
+        },
+        options
+    )
+}
+
+export const getGetRevisionsBeleidsuitwerkingVersionMockHandler = (
+    overrideResponse?:
+        | BeleidsuitwerkingFull
+        | ((
+              info: Parameters<Parameters<typeof http.get>[1]>[0]
+          ) => Promise<BeleidsuitwerkingFull> | BeleidsuitwerkingFull),
+    options?: RequestHandlerOptions
+) => {
+    return http.get(
+        '*/revisions/:moduleId/beleidsuitwerking/version/:objectUuid',
+        async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+            return HttpResponse.json(
+                overrideResponse !== undefined
+                    ? typeof overrideResponse === 'function'
+                        ? await overrideResponse(info)
+                        : overrideResponse
+                    : getGetRevisionsBeleidsuitwerkingVersionResponseMock(),
                 { status: 200 }
             )
         },
@@ -8519,6 +8898,20 @@ export const getOmgevingsbeleidAPIMock = () => [
     getGetModulesObjectBeleidsregelVersionMockHandler(),
     getBeleidsregelGetListActiveModuleObjectsMockHandler(),
     getGetRevisionsBeleidsregelVersionMockHandler(),
+    getBeleidsuitwerkingListValidLineagesMockHandler(),
+    getBeleidsuitwerkingListValidLineageTreeMockHandler(),
+    getBeleidsuitwerkingViewObjectVersionMockHandler(),
+    getBeleidsuitwerkingViewObjectLatestMockHandler(),
+    getBeleidsuitwerkingGetRelationsListMockHandler(),
+    getBeleidsuitwerkingPostRelationsOverwriteMockHandler(),
+    getBeleidsuitwerkingViewGetObjectStaticMockHandler(),
+    getBeleidsuitwerkingEditObjectStaticMockHandler(),
+    getBeleidsuitwerkingPostModulePatchObjectMockHandler(),
+    getBeleidsuitwerkingGetModuleListLineageTreeMockHandler(),
+    getBeleidsuitwerkingViewModuleObjectLatestMockHandler(),
+    getGetModulesObjectBeleidsuitwerkingVersionMockHandler(),
+    getBeleidsuitwerkingGetListActiveModuleObjectsMockHandler(),
+    getGetRevisionsBeleidsuitwerkingVersionMockHandler(),
     getDocumentListValidLineagesMockHandler(),
     getDocumentListValidLineageTreeMockHandler(),
     getDocumentViewObjectVersionMockHandler(),

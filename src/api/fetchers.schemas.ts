@@ -788,6 +788,130 @@ export interface BeleidsregelUUID {
     UUID?: string
 }
 
+export interface BeleidsuitwerkingBasic {
+    Object_ID?: number
+    Code?: string
+    UUID?: string
+    Adjust_On?: string | null
+    Created_Date?: string
+    Modified_Date?: string
+    Start_Validity?: string | null
+    End_Validity?: string | null
+    Title?: string
+    Next_Version?: NextObjectVersion | null
+}
+
+export interface BeleidsuitwerkingExtendedStatics {
+    Owner_1?: UserShort | null
+    Owner_2?: UserShort | null
+    Owner_3?: UserShort | null
+    Portfolio_Holder_1?: UserShort | null
+    Client_1?: UserShort | null
+}
+
+export interface BeleidsuitwerkingExtended {
+    Object_ID?: number
+    Code?: string
+    UUID?: string
+    Adjust_On?: string | null
+    Created_Date?: string
+    Modified_Date?: string
+    Start_Validity?: string | null
+    End_Validity?: string | null
+    Title?: string
+    Hierarchy_Code?: string
+    Werkingsgebied_Code?: string
+    Gebiedengroep_Code?: string | null
+    Themas?: string[]
+    Hoofdlijnen?: string[]
+    Created_By?: UserShort | null
+    Modified_By?: UserShort | null
+    ObjectStatics?: BeleidsuitwerkingExtendedStatics
+}
+
+export interface GebiedsprogrammaMinimal {
+    Object_Type?: string
+    Object_ID?: number
+    UUID?: string
+    Title?: string
+}
+
+export interface ReadRelationShortGebiedsprogrammaMinimal {
+    Relation?: ReadRelationShort
+    Object?: GebiedsprogrammaMinimal
+}
+
+export interface BeleidsuitwerkingFullStatics {
+    Owner_1?: UserShort | null
+    Owner_2?: UserShort | null
+    Owner_3?: UserShort | null
+    Portfolio_Holder_1?: UserShort | null
+    Client_1?: UserShort | null
+}
+
+export interface BeleidsuitwerkingFull {
+    Object_ID?: number
+    Code?: string
+    UUID?: string
+    Adjust_On?: string | null
+    Created_Date?: string
+    Modified_Date?: string
+    Start_Validity?: string | null
+    End_Validity?: string | null
+    Title?: string
+    Description?: string
+    Documents?: string[]
+    Roles?: string[]
+    Effect?: string
+    Hierarchy_Code?: string
+    Werkingsgebied_Code?: string
+    Gebiedengroep_Code?: string | null
+    Themas?: string[]
+    Hoofdlijnen?: string[]
+    Hierarchy_Statics?: HierarchyStatics | null
+    Werkingsgebied_Statics?: WerkingsgebiedStatics | null
+    Created_By?: UserShort | null
+    Modified_By?: UserShort | null
+    Beleidskeuzes?: ReadRelationShortBeleidskeuzeMinimal[]
+    Gebiedsprogrammas?: ReadRelationShortGebiedsprogrammaMinimal[]
+    Werkingsgebied?: WerkingsgebiedBasic | null
+    Documents_Statics?: ObjectStatics[]
+    Gebiedengroep_Static?: ObjectStatics | null
+    Gebiedsaanwijzingen_Gebieden?: GebiedBasic[]
+    Hoofdlijnen_Statics?: Hoofdlijn[]
+    Public_Revisions?: PublicModuleObjectRevision[]
+    Next_Version?: NextObjectVersion | null
+    ObjectStatics?: BeleidsuitwerkingFullStatics
+}
+
+export interface BeleidsuitwerkingMinimal {
+    Object_Type?: string
+    Object_ID?: number
+    UUID?: string
+    Title?: string
+}
+
+export interface BeleidsuitwerkingStaticPostStatics {
+    Owner_1_UUID?: string | null
+    Owner_2_UUID?: string | null
+    Owner_3_UUID?: string | null
+    Portfolio_Holder_1_UUID?: string | null
+    Client_1_UUID?: string | null
+}
+
+export interface BeleidsuitwerkingStaticStatics {
+    Owner_1?: UserShort | null
+    Owner_2?: UserShort | null
+    Owner_3?: UserShort | null
+    Portfolio_Holder_1?: UserShort | null
+    Client_1?: UserShort | null
+}
+
+export interface BeleidsuitwerkingUUID {
+    Object_ID?: number
+    UUID?: string
+}
+
 export interface Motivation {
     Number?: string | null
     Title: string
@@ -1256,7 +1380,7 @@ export interface GebiedsaanwijzingFull {
     End_Validity?: string | null
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
-    Geo_Statics?: ObjectStatics[]
+    Target_Codes_Statics?: ObjectStatics[]
     ObjectStatics?: GebiedsaanwijzingFullStatics
 }
 
@@ -1315,6 +1439,11 @@ export interface GebiedsprogrammaExtended {
     ObjectStatics?: GebiedsprogrammaExtendedStatics
 }
 
+export interface ReadRelationShortBeleidsuitwerkingMinimal {
+    Relation?: ReadRelationShort
+    Object?: BeleidsuitwerkingMinimal
+}
+
 export interface GebiedsprogrammaFullStatics {
     Owner_1?: UserShort | null
     Owner_2?: UserShort | null
@@ -1338,16 +1467,10 @@ export interface GebiedsprogrammaFull {
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
     Maatregelen?: ReadRelationShortMaatregelMinimal[]
+    Beleidsuitwerkingen?: ReadRelationShortBeleidsuitwerkingMinimal[]
     Public_Revisions?: PublicModuleObjectRevision[]
     Next_Version?: NextObjectVersion | null
     ObjectStatics?: GebiedsprogrammaFullStatics
-}
-
-export interface GebiedsprogrammaMinimal {
-    Object_Type?: string
-    Object_ID?: number
-    UUID?: string
-    Title?: string
 }
 
 export interface GebiedsprogrammaStaticPostStatics {
@@ -1505,11 +1628,6 @@ export interface MaatregelExtended {
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
     ObjectStatics?: MaatregelExtendedStatics
-}
-
-export interface ReadRelationShortGebiedsprogrammaMinimal {
-    Relation?: ReadRelationShort
-    Object?: GebiedsprogrammaMinimal
 }
 
 export interface MaatregelFullStatics {
@@ -1741,7 +1859,7 @@ export interface WettelijkeTaakBasic {
     Weblink?: string
 }
 
-export interface ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
+export interface ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
     Module_ID: number
     Module_Latest_Status: string
     Object_Type: string
@@ -1755,6 +1873,7 @@ export interface ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidske
         | DocumentBasic
         | GebiedsprogrammaBasic
         | MaatregelBasic
+        | BeleidsuitwerkingBasic
         | NationaalBelangBasic
         | GebiedengroepBasic
         | GebiedBasic
@@ -1871,7 +1990,7 @@ export interface ObjectCount {
     count: number
 }
 
-export interface ObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
+export interface ObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
     Object_Type: string
     ObjectStatics: ObjectStaticShort
     Model:
@@ -1882,6 +2001,7 @@ export interface ObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBel
         | DocumentBasic
         | GebiedsprogrammaBasic
         | MaatregelBasic
+        | BeleidsuitwerkingBasic
         | NationaalBelangBasic
         | GebiedengroepBasic
         | GebiedBasic
@@ -1969,6 +2089,20 @@ export interface PagedResponseBeleidsregelExtended {
     offset?: number
     limit?: number
     results: BeleidsregelExtended[]
+}
+
+export interface PagedResponseBeleidsuitwerkingBasic {
+    total: number
+    offset?: number
+    limit?: number
+    results: BeleidsuitwerkingBasic[]
+}
+
+export interface PagedResponseBeleidsuitwerkingExtended {
+    total: number
+    offset?: number
+    limit?: number
+    results: BeleidsuitwerkingExtended[]
 }
 
 export interface PagedResponseDocumentBasic {
@@ -2069,11 +2203,11 @@ export interface PagedResponseMaatregelExtended {
     results: MaatregelExtended[]
 }
 
-export interface PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
+export interface PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
     total: number
     offset?: number
     limit?: number
-    results: ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic[]
+    results: ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic[]
 }
 
 export interface PagedResponseModule {
@@ -2090,11 +2224,11 @@ export interface PagedResponseNationaalBelangBasic {
     results: NationaalBelangBasic[]
 }
 
-export interface PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
+export interface PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
     total: number
     offset?: number
     limit?: number
-    results: ObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic[]
+    results: ObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic[]
 }
 
 export interface PagedResponseProgrammaAlgemeenBasic {
@@ -2395,7 +2529,7 @@ export interface PagedResponsePublication {
     results: Publication[]
 }
 
-export interface SearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
+export interface SearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
     Module_ID?: number | null
     Object_Type: string
     Title: string
@@ -2408,6 +2542,7 @@ export interface SearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicB
         | DocumentBasic
         | GebiedsprogrammaBasic
         | MaatregelBasic
+        | BeleidsuitwerkingBasic
         | NationaalBelangBasic
         | GebiedengroepBasic
         | GebiedBasic
@@ -2419,11 +2554,11 @@ export interface SearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicB
         | WettelijkeTaakBasic
 }
 
-export interface PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
+export interface PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic {
     total: number
     offset?: number
     limit?: number
-    results: SearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic[]
+    results: SearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic[]
 }
 
 export interface PagedResponseStorageFileBasic {
@@ -2501,7 +2636,7 @@ export interface VerplichtProgrammaExtended {
     Target_Codes?: string[]
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
-    Maatregelen_Statics?: ObjectStatics[]
+    Target_Codes_Statics?: ObjectStatics[]
     ObjectStatics?: VerplichtProgrammaExtendedStatics
 }
 
@@ -3077,8 +3212,9 @@ export interface VerplichtProgrammaFull {
     Created_By?: UserShort | null
     Modified_By?: UserShort | null
     Maatregelen?: ReadRelationShortMaatregelMinimal[]
+    Beleidsuitwerkingen?: ReadRelationShortBeleidsuitwerkingMinimal[]
     Hierarchy_Children?: HierachyReference[]
-    Maatregelen_Statics?: ObjectStatics[]
+    Target_Codes_Statics?: ObjectStatics[]
     Gebiedsaanwijzingen_Gebieden?: GebiedBasic[]
     Hoofdlijnen_Statics?: Hoofdlijn[]
     Public_Revisions?: PublicModuleObjectRevision[]
@@ -3643,6 +3779,45 @@ export type BeleidsregelGetModuleListLineageTreeParams = {
 }
 
 export type BeleidsregelGetListActiveModuleObjectsParams = {
+    minimum_status: ModuleStatusCode
+}
+
+export type BeleidsuitwerkingListValidLineagesParams = {
+    filter_title?: string | null
+    offset?: number | null
+    limit?: number | null
+    sort_column?: string | null
+    sort_order?: SortOrder | null
+}
+
+export type BeleidsuitwerkingListValidLineageTreeParams = {
+    offset?: number | null
+    limit?: number | null
+    sort_column?: string | null
+    sort_order?: SortOrder | null
+}
+
+export type BeleidsuitwerkingPostModulePatchObjectBody = {
+    Title?: string | null
+    Description?: string | null
+    Roles?: string[]
+    Effect?: string | null
+    Hierarchy_Code?: string | null
+    Documents?: string[] | null
+    Werkingsgebied_Code?: string | null
+    Gebiedengroep_Code?: string | null
+    Themas?: string[] | null
+    Hoofdlijnen?: string[] | null
+}
+
+export type BeleidsuitwerkingGetModuleListLineageTreeParams = {
+    offset?: number | null
+    limit?: number | null
+    sort_column?: string | null
+    sort_order?: SortOrder | null
+}
+
+export type BeleidsuitwerkingGetListActiveModuleObjectsParams = {
     minimum_status: ModuleStatusCode
 }
 

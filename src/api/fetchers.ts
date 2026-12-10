@@ -74,6 +74,15 @@ import type {
     BeleidsregelStaticPostStatics,
     BeleidsregelStaticStatics,
     BeleidsregelUUID,
+    BeleidsuitwerkingFull,
+    BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    BeleidsuitwerkingGetModuleListLineageTreeParams,
+    BeleidsuitwerkingListValidLineagesParams,
+    BeleidsuitwerkingListValidLineageTreeParams,
+    BeleidsuitwerkingPostModulePatchObjectBody,
+    BeleidsuitwerkingStaticPostStatics,
+    BeleidsuitwerkingStaticStatics,
+    BeleidsuitwerkingUUID,
     BodyAuthenticationPostAuthLoginAccessToken,
     BodyObjectRelatedFilesPostObjectRelatedFilesUpload,
     BodyPublicationActReportsPostUploadActPackageReport,
@@ -187,6 +196,8 @@ import type {
     PagedResponseBeleidskeuzeExtended,
     PagedResponseBeleidsregelBasic,
     PagedResponseBeleidsregelExtended,
+    PagedResponseBeleidsuitwerkingBasic,
+    PagedResponseBeleidsuitwerkingExtended,
     PagedResponseDocumentBasic,
     PagedResponseDocumentExtended,
     PagedResponseGebiedBasic,
@@ -202,9 +213,9 @@ import type {
     PagedResponseMaatregelBasic,
     PagedResponseMaatregelExtended,
     PagedResponseModule,
-    PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseNationaalBelangBasic,
-    PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseProgrammaAlgemeenBasic,
     PagedResponseProgrammaAlgemeenExtended,
     PagedResponsePublication,
@@ -219,7 +230,7 @@ import type {
     PagedResponsePublicationTemplate,
     PagedResponsePublicationVersionShort,
     PagedResponsePublicModuleShort,
-    PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     PagedResponseStorageFileBasic,
     PagedResponseUnifiedPackage,
     PagedResponseUser,
@@ -4239,7 +4250,7 @@ export const modulesGetListModuleObjects = (
     params?: ModulesGetListModuleObjectsParams,
     signal?: AbortSignal
 ) => {
-    return customInstance<PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>(
+    return customInstance<PagedResponseModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>(
         { url: `/modules/objects/latest`, method: 'GET', params, signal }
     )
 }
@@ -5012,7 +5023,7 @@ export const objectsDoListAllLatest = (
     params?: ObjectsDoListAllLatestParams,
     signal?: AbortSignal
 ) => {
-    return customInstance<PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>(
+    return customInstance<PagedResponseObjectListAllLatestResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>(
         { url: `/objects/valid`, method: 'GET', params, signal }
     )
 }
@@ -14329,7 +14340,7 @@ export const searchGetSearch = (
     params?: SearchGetSearchParams,
     signal?: AbortSignal
 ) => {
-    return customInstance<PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>(
+    return customInstance<PagedResponseSearchObjectUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic>(
         {
             url: `/search`,
             method: 'POST',
@@ -25413,6 +25424,2481 @@ export function useGetRevisionsBeleidsregelVersion<
     queryKey: DataTag<QueryKey, TData, TError>
 } {
     const queryOptions = getGetRevisionsBeleidsregelVersionQueryOptions(
+        moduleId,
+        objectUuid,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get all the valid beleidsuitwerking lineages and shows the latest object of each
+ */
+export const beleidsuitwerkingListValidLineages = (
+    params?: BeleidsuitwerkingListValidLineagesParams,
+    signal?: AbortSignal
+) => {
+    return customInstance<PagedResponseBeleidsuitwerkingBasic>({
+        url: `/beleidsuitwerkingen/valid`,
+        method: 'GET',
+        params,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingListValidLineagesQueryKey = (
+    params?: BeleidsuitwerkingListValidLineagesParams
+) => {
+    return [`/beleidsuitwerkingen/valid`, ...(params ? [params] : [])] as const
+}
+
+export const getBeleidsuitwerkingListValidLineagesQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+    TError = HTTPValidationError,
+>(
+    params?: BeleidsuitwerkingListValidLineagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingListValidLineagesQueryKey(params)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>
+    > = ({ signal }) => beleidsuitwerkingListValidLineages(params, signal)
+
+    return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingListValidLineagesQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>
+>
+export type BeleidsuitwerkingListValidLineagesQueryError = HTTPValidationError
+
+export function useBeleidsuitwerkingListValidLineages<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+    TError = HTTPValidationError,
+>(
+    params: undefined | BeleidsuitwerkingListValidLineagesParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineages>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineages>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingListValidLineages<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+    TError = HTTPValidationError,
+>(
+    params?: BeleidsuitwerkingListValidLineagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineages>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineages>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingListValidLineages<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+    TError = HTTPValidationError,
+>(
+    params?: BeleidsuitwerkingListValidLineagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get all the valid beleidsuitwerking lineages and shows the latest object of each
+ */
+
+export function useBeleidsuitwerkingListValidLineages<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+    TError = HTTPValidationError,
+>(
+    params?: BeleidsuitwerkingListValidLineagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingListValidLineages>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingListValidLineagesQueryOptions(
+        params,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get all the valid beleidsuitwerking of a single lineage
+ */
+export const beleidsuitwerkingListValidLineageTree = (
+    lineageId: number,
+    params?: BeleidsuitwerkingListValidLineageTreeParams,
+    signal?: AbortSignal
+) => {
+    return customInstance<PagedResponseBeleidsuitwerkingBasic>({
+        url: `/beleidsuitwerkingen/valid/${lineageId}`,
+        method: 'GET',
+        params,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingListValidLineageTreeQueryKey = (
+    lineageId: number,
+    params?: BeleidsuitwerkingListValidLineageTreeParams
+) => {
+    return [
+        `/beleidsuitwerkingen/valid/${lineageId}`,
+        ...(params ? [params] : []),
+    ] as const
+}
+
+export const getBeleidsuitwerkingListValidLineageTreeQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params?: BeleidsuitwerkingListValidLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingListValidLineageTreeQueryKey(lineageId, params)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>
+    > = ({ signal }) =>
+        beleidsuitwerkingListValidLineageTree(lineageId, params, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: lineageId !== null && lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingListValidLineageTreeQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>
+>
+export type BeleidsuitwerkingListValidLineageTreeQueryError =
+    HTTPValidationError
+
+export function useBeleidsuitwerkingListValidLineageTree<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params: undefined | BeleidsuitwerkingListValidLineageTreeParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingListValidLineageTree<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params?: BeleidsuitwerkingListValidLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingListValidLineageTree<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params?: BeleidsuitwerkingListValidLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get all the valid beleidsuitwerking of a single lineage
+ */
+
+export function useBeleidsuitwerkingListValidLineageTree<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingListValidLineageTree>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params?: BeleidsuitwerkingListValidLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingListValidLineageTree>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingListValidLineageTreeQueryOptions(
+        lineageId,
+        params,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get specific beleidsuitwerking by uuid
+ */
+export const beleidsuitwerkingViewObjectVersion = (
+    objectUuid: string,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingFull>({
+        url: `/beleidsuitwerkingen/version/${objectUuid}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingViewObjectVersionQueryKey = (
+    objectUuid: string
+) => {
+    return [`/beleidsuitwerkingen/version/${objectUuid}`] as const
+}
+
+export const getBeleidsuitwerkingViewObjectVersionQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+    TError = HTTPValidationError,
+>(
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingViewObjectVersionQueryKey(objectUuid)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>
+    > = ({ signal }) => beleidsuitwerkingViewObjectVersion(objectUuid, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: objectUuid !== null && objectUuid !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingViewObjectVersionQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>
+>
+export type BeleidsuitwerkingViewObjectVersionQueryError = HTTPValidationError
+
+export function useBeleidsuitwerkingViewObjectVersion<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+    TError = HTTPValidationError,
+>(
+    objectUuid: string,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectVersion>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectVersion>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewObjectVersion<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+    TError = HTTPValidationError,
+>(
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectVersion>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectVersion>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewObjectVersion<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+    TError = HTTPValidationError,
+>(
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get specific beleidsuitwerking by uuid
+ */
+
+export function useBeleidsuitwerkingViewObjectVersion<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+    TError = HTTPValidationError,
+>(
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectVersion>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingViewObjectVersionQueryOptions(
+        objectUuid,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get latest lineage record for beleidsuitwerking by their lineage id
+ */
+export const beleidsuitwerkingViewObjectLatest = (
+    lineageId: number,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingFull>({
+        url: `/beleidsuitwerkingen/latest/${lineageId}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingViewObjectLatestQueryKey = (
+    lineageId: number
+) => {
+    return [`/beleidsuitwerkingen/latest/${lineageId}`] as const
+}
+
+export const getBeleidsuitwerkingViewObjectLatestQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingViewObjectLatestQueryKey(lineageId)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>
+    > = ({ signal }) => beleidsuitwerkingViewObjectLatest(lineageId, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: lineageId !== null && lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingViewObjectLatestQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>
+>
+export type BeleidsuitwerkingViewObjectLatestQueryError = HTTPValidationError
+
+export function useBeleidsuitwerkingViewObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectLatest>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectLatest>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectLatest>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewObjectLatest>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get latest lineage record for beleidsuitwerking by their lineage id
+ */
+
+export function useBeleidsuitwerkingViewObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingViewObjectLatest>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingViewObjectLatestQueryOptions(
+        lineageId,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get all relation codes of the given beleidsuitwerking lineage
+ */
+export const beleidsuitwerkingGetRelationsList = (
+    lineageId: number,
+    signal?: AbortSignal
+) => {
+    return customInstance<ReadRelation[]>({
+        url: `/beleidsuitwerkingen/relations/${lineageId}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingGetRelationsListQueryKey = (
+    lineageId: number
+) => {
+    return [`/beleidsuitwerkingen/relations/${lineageId}`] as const
+}
+
+export const getBeleidsuitwerkingGetRelationsListQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingGetRelationsListQueryKey(lineageId)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>
+    > = ({ signal }) => beleidsuitwerkingGetRelationsList(lineageId, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: lineageId !== null && lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingGetRelationsListQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>
+>
+export type BeleidsuitwerkingGetRelationsListQueryError = HTTPValidationError
+
+export function useBeleidsuitwerkingGetRelationsList<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingGetRelationsList>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingGetRelationsList>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingGetRelationsList<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingGetRelationsList>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingGetRelationsList>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingGetRelationsList<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get all relation codes of the given beleidsuitwerking lineage
+ */
+
+export function useBeleidsuitwerkingGetRelationsList<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof beleidsuitwerkingGetRelationsList>>,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingGetRelationsListQueryOptions(
+        lineageId,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Overwrite all relations of the given beleidsuitwerking lineage
+ */
+export const beleidsuitwerkingPostRelationsOverwrite = (
+    lineageId: number,
+    writeRelation: WriteRelation[],
+    signal?: AbortSignal
+) => {
+    return customInstance<ResponseOK>({
+        url: `/beleidsuitwerkingen/relations/${lineageId}`,
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        data: writeRelation,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingPostRelationsOverwriteMutationKey = () =>
+    ['beleidsuitwerkingPostRelationsOverwrite'] as const
+
+export const getBeleidsuitwerkingPostRelationsOverwriteMutationOptions = <
+    TError = HTTPValidationError,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingPostRelationsOverwrite>>,
+        TError,
+        BeleidsuitwerkingPostRelationsOverwriteMutationVariables,
+        TContext
+    >
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof beleidsuitwerkingPostRelationsOverwrite>>,
+    TError,
+    BeleidsuitwerkingPostRelationsOverwriteMutationVariables,
+    TContext
+> => {
+    const mutationKey = getBeleidsuitwerkingPostRelationsOverwriteMutationKey()
+    const { mutation: mutationOptions } = options
+        ? options.mutation &&
+          'mutationKey' in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey } }
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingPostRelationsOverwrite>>,
+        BeleidsuitwerkingPostRelationsOverwriteMutationVariables
+    > = props => {
+        const { lineageId, data } = props ?? {}
+
+        return beleidsuitwerkingPostRelationsOverwrite(lineageId, data)
+    }
+
+    return { mutationFn, ...mutationOptions }
+}
+
+export type BeleidsuitwerkingPostRelationsOverwriteMutationResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingPostRelationsOverwrite>>
+>
+export type BeleidsuitwerkingPostRelationsOverwriteMutationBody =
+    WriteRelation[]
+export type BeleidsuitwerkingPostRelationsOverwriteMutationError =
+    HTTPValidationError
+export type BeleidsuitwerkingPostRelationsOverwriteMutationVariables = {
+    lineageId: number
+    data: WriteRelation[]
+}
+
+/**
+ * @summary Overwrite all relations of the given beleidsuitwerking lineage
+ */
+export const useBeleidsuitwerkingPostRelationsOverwrite = <
+    TError = HTTPValidationError,
+    TContext = unknown,
+>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof beleidsuitwerkingPostRelationsOverwrite>>,
+            TError,
+            BeleidsuitwerkingPostRelationsOverwriteMutationVariables,
+            TContext
+        >
+    },
+    queryClient?: QueryClient
+): UseMutationResult<
+    Awaited<ReturnType<typeof beleidsuitwerkingPostRelationsOverwrite>>,
+    TError,
+    BeleidsuitwerkingPostRelationsOverwriteMutationVariables,
+    TContext
+> => {
+    return useMutation(
+        getBeleidsuitwerkingPostRelationsOverwriteMutationOptions(options),
+        queryClient
+    )
+}
+
+/**
+ * @summary Get object static of beleidsuitwerking by lineage id
+ */
+export const beleidsuitwerkingViewGetObjectStatic = (
+    lineageId: number,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingStaticStatics>({
+        url: `/beleidsuitwerking/static/${lineageId}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingViewGetObjectStaticQueryKey = (
+    lineageId: number
+) => {
+    return [`/beleidsuitwerking/static/${lineageId}`] as const
+}
+
+export const getBeleidsuitwerkingViewGetObjectStaticQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingViewGetObjectStaticQueryKey(lineageId)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>
+    > = ({ signal }) => beleidsuitwerkingViewGetObjectStatic(lineageId, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: lineageId !== null && lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingViewGetObjectStaticQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>
+>
+export type BeleidsuitwerkingViewGetObjectStaticQueryError = HTTPValidationError
+
+export function useBeleidsuitwerkingViewGetObjectStatic<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewGetObjectStatic<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewGetObjectStatic<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get object static of beleidsuitwerking by lineage id
+ */
+
+export function useBeleidsuitwerkingViewGetObjectStatic<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>>,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewGetObjectStatic>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingViewGetObjectStaticQueryOptions(
+        lineageId,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Edit static data of an object
+ */
+export const beleidsuitwerkingEditObjectStatic = (
+    lineageId: number,
+    beleidsuitwerkingStaticPostStatics: BeleidsuitwerkingStaticPostStatics,
+    signal?: AbortSignal
+) => {
+    return customInstance<ResponseOK>({
+        url: `/beleidsuitwerking/static/${lineageId}`,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        data: beleidsuitwerkingStaticPostStatics,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingEditObjectStaticMutationKey = () =>
+    ['beleidsuitwerkingEditObjectStatic'] as const
+
+export const getBeleidsuitwerkingEditObjectStaticMutationOptions = <
+    TError = HTTPValidationError,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingEditObjectStatic>>,
+        TError,
+        BeleidsuitwerkingEditObjectStaticMutationVariables,
+        TContext
+    >
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof beleidsuitwerkingEditObjectStatic>>,
+    TError,
+    BeleidsuitwerkingEditObjectStaticMutationVariables,
+    TContext
+> => {
+    const mutationKey = getBeleidsuitwerkingEditObjectStaticMutationKey()
+    const { mutation: mutationOptions } = options
+        ? options.mutation &&
+          'mutationKey' in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey } }
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingEditObjectStatic>>,
+        BeleidsuitwerkingEditObjectStaticMutationVariables
+    > = props => {
+        const { lineageId, data } = props ?? {}
+
+        return beleidsuitwerkingEditObjectStatic(lineageId, data)
+    }
+
+    return { mutationFn, ...mutationOptions }
+}
+
+export type BeleidsuitwerkingEditObjectStaticMutationResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingEditObjectStatic>>
+>
+export type BeleidsuitwerkingEditObjectStaticMutationBody =
+    BeleidsuitwerkingStaticPostStatics
+export type BeleidsuitwerkingEditObjectStaticMutationError = HTTPValidationError
+export type BeleidsuitwerkingEditObjectStaticMutationVariables = {
+    lineageId: number
+    data: BeleidsuitwerkingStaticPostStatics
+}
+
+/**
+ * @summary Edit static data of an object
+ */
+export const useBeleidsuitwerkingEditObjectStatic = <
+    TError = HTTPValidationError,
+    TContext = unknown,
+>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof beleidsuitwerkingEditObjectStatic>>,
+            TError,
+            BeleidsuitwerkingEditObjectStaticMutationVariables,
+            TContext
+        >
+    },
+    queryClient?: QueryClient
+): UseMutationResult<
+    Awaited<ReturnType<typeof beleidsuitwerkingEditObjectStatic>>,
+    TError,
+    BeleidsuitwerkingEditObjectStaticMutationVariables,
+    TContext
+> => {
+    return useMutation(
+        getBeleidsuitwerkingEditObjectStaticMutationOptions(options),
+        queryClient
+    )
+}
+
+/**
+ * @summary Add a new version to the beleidsuitwerking lineage in a module
+ */
+export const beleidsuitwerkingPostModulePatchObject = (
+    moduleId: number,
+    lineageId: number,
+    beleidsuitwerkingPostModulePatchObjectBody: BeleidsuitwerkingPostModulePatchObjectBody,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingUUID>({
+        url: `/modules/${moduleId}/object/beleidsuitwerking/${lineageId}`,
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        data: beleidsuitwerkingPostModulePatchObjectBody,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingPostModulePatchObjectMutationKey = () =>
+    ['beleidsuitwerkingPostModulePatchObject'] as const
+
+export const getBeleidsuitwerkingPostModulePatchObjectMutationOptions = <
+    TError = HTTPValidationError,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingPostModulePatchObject>>,
+        TError,
+        BeleidsuitwerkingPostModulePatchObjectMutationVariables,
+        TContext
+    >
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof beleidsuitwerkingPostModulePatchObject>>,
+    TError,
+    BeleidsuitwerkingPostModulePatchObjectMutationVariables,
+    TContext
+> => {
+    const mutationKey = getBeleidsuitwerkingPostModulePatchObjectMutationKey()
+    const { mutation: mutationOptions } = options
+        ? options.mutation &&
+          'mutationKey' in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey } }
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingPostModulePatchObject>>,
+        BeleidsuitwerkingPostModulePatchObjectMutationVariables
+    > = props => {
+        const { moduleId, lineageId, data } = props ?? {}
+
+        return beleidsuitwerkingPostModulePatchObject(moduleId, lineageId, data)
+    }
+
+    return { mutationFn, ...mutationOptions }
+}
+
+export type BeleidsuitwerkingPostModulePatchObjectMutationResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingPostModulePatchObject>>
+>
+export type BeleidsuitwerkingPostModulePatchObjectMutationBody =
+    BeleidsuitwerkingPostModulePatchObjectBody
+export type BeleidsuitwerkingPostModulePatchObjectMutationError =
+    HTTPValidationError
+export type BeleidsuitwerkingPostModulePatchObjectMutationVariables = {
+    moduleId: number
+    lineageId: number
+    data: BeleidsuitwerkingPostModulePatchObjectBody
+}
+
+/**
+ * @summary Add a new version to the beleidsuitwerking lineage in a module
+ */
+export const useBeleidsuitwerkingPostModulePatchObject = <
+    TError = HTTPValidationError,
+    TContext = unknown,
+>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof beleidsuitwerkingPostModulePatchObject>>,
+            TError,
+            BeleidsuitwerkingPostModulePatchObjectMutationVariables,
+            TContext
+        >
+    },
+    queryClient?: QueryClient
+): UseMutationResult<
+    Awaited<ReturnType<typeof beleidsuitwerkingPostModulePatchObject>>,
+    TError,
+    BeleidsuitwerkingPostModulePatchObjectMutationVariables,
+    TContext
+> => {
+    return useMutation(
+        getBeleidsuitwerkingPostModulePatchObjectMutationOptions(options),
+        queryClient
+    )
+}
+
+/**
+ * @summary Get all the beleidsuitwerking of a single lineage in a module
+ */
+export const beleidsuitwerkingGetModuleListLineageTree = (
+    moduleId: number,
+    lineageId: number,
+    params?: BeleidsuitwerkingGetModuleListLineageTreeParams,
+    signal?: AbortSignal
+) => {
+    return customInstance<PagedResponseBeleidsuitwerkingExtended>({
+        url: `/modules/${moduleId}/object/beleidsuitwerking/${lineageId}`,
+        method: 'GET',
+        params,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingGetModuleListLineageTreeQueryKey = (
+    moduleId: number,
+    lineageId: number,
+    params?: BeleidsuitwerkingGetModuleListLineageTreeParams
+) => {
+    return [
+        `/modules/${moduleId}/object/beleidsuitwerking/${lineageId}`,
+        ...(params ? [params] : []),
+    ] as const
+}
+
+export const getBeleidsuitwerkingGetModuleListLineageTreeQueryOptions = <
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    params?: BeleidsuitwerkingGetModuleListLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingGetModuleListLineageTreeQueryKey(
+            moduleId,
+            lineageId,
+            params
+        )
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>>
+    > = ({ signal }) =>
+        beleidsuitwerkingGetModuleListLineageTree(
+            moduleId,
+            lineageId,
+            params,
+            signal
+        )
+
+    return {
+        queryKey,
+        queryFn,
+        enabled:
+            moduleId !== null &&
+            moduleId !== undefined &&
+            lineageId !== null &&
+            lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingGetModuleListLineageTreeQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>>
+>
+export type BeleidsuitwerkingGetModuleListLineageTreeQueryError =
+    HTTPValidationError
+
+export function useBeleidsuitwerkingGetModuleListLineageTree<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    params: undefined | BeleidsuitwerkingGetModuleListLineageTreeParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetModuleListLineageTree
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetModuleListLineageTree
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingGetModuleListLineageTree<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    params?: BeleidsuitwerkingGetModuleListLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetModuleListLineageTree
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetModuleListLineageTree
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingGetModuleListLineageTree<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    params?: BeleidsuitwerkingGetModuleListLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get all the beleidsuitwerking of a single lineage in a module
+ */
+
+export function useBeleidsuitwerkingGetModuleListLineageTree<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    params?: BeleidsuitwerkingGetModuleListLineageTreeParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingGetModuleListLineageTree>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions =
+        getBeleidsuitwerkingGetModuleListLineageTreeQueryOptions(
+            moduleId,
+            lineageId,
+            params,
+            options
+        )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get latest lineage record for beleidsuitwerking by their lineage id in a module
+ */
+export const beleidsuitwerkingViewModuleObjectLatest = (
+    moduleId: number,
+    lineageId: number,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingFull>({
+        url: `/modules/${moduleId}/object/beleidsuitwerking/latest/${lineageId}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingViewModuleObjectLatestQueryKey = (
+    moduleId: number,
+    lineageId: number
+) => {
+    return [
+        `/modules/${moduleId}/object/beleidsuitwerking/latest/${lineageId}`,
+    ] as const
+}
+
+export const getBeleidsuitwerkingViewModuleObjectLatestQueryOptions = <
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingViewModuleObjectLatestQueryKey(moduleId, lineageId)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>
+    > = ({ signal }) =>
+        beleidsuitwerkingViewModuleObjectLatest(moduleId, lineageId, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled:
+            moduleId !== null &&
+            moduleId !== undefined &&
+            lineageId !== null &&
+            lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingViewModuleObjectLatestQueryResult = NonNullable<
+    Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>
+>
+export type BeleidsuitwerkingViewModuleObjectLatestQueryError =
+    HTTPValidationError
+
+export function useBeleidsuitwerkingViewModuleObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingViewModuleObjectLatest
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingViewModuleObjectLatest
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewModuleObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingViewModuleObjectLatest
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingViewModuleObjectLatest
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingViewModuleObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get latest lineage record for beleidsuitwerking by their lineage id in a module
+ */
+
+export function useBeleidsuitwerkingViewModuleObjectLatest<
+    TData = Awaited<ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    lineageId: number,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof beleidsuitwerkingViewModuleObjectLatest>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getBeleidsuitwerkingViewModuleObjectLatestQueryOptions(
+        moduleId,
+        lineageId,
+        options
+    )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get specific beleidsuitwerking by uuid in a module
+ */
+export const getModulesObjectBeleidsuitwerkingVersion = (
+    moduleId: number,
+    objectUuid: string,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingFull>({
+        url: `/modules/${moduleId}/object/beleidsuitwerking/version/${objectUuid}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getGetModulesObjectBeleidsuitwerkingVersionQueryKey = (
+    moduleId: number,
+    objectUuid: string
+) => {
+    return [
+        `/modules/${moduleId}/object/beleidsuitwerking/version/${objectUuid}`,
+    ] as const
+}
+
+export const getGetModulesObjectBeleidsuitwerkingVersionQueryOptions = <
+    TData = Awaited<
+        ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getGetModulesObjectBeleidsuitwerkingVersionQueryKey(
+            moduleId,
+            objectUuid
+        )
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>>
+    > = ({ signal }) =>
+        getModulesObjectBeleidsuitwerkingVersion(moduleId, objectUuid, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled:
+            moduleId !== null &&
+            moduleId !== undefined &&
+            objectUuid !== null &&
+            objectUuid !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetModulesObjectBeleidsuitwerkingVersionQueryResult = NonNullable<
+    Awaited<ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>>
+>
+export type GetModulesObjectBeleidsuitwerkingVersionQueryError =
+    HTTPValidationError
+
+export function useGetModulesObjectBeleidsuitwerkingVersion<
+    TData = Awaited<
+        ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof getModulesObjectBeleidsuitwerkingVersion
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof getModulesObjectBeleidsuitwerkingVersion
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetModulesObjectBeleidsuitwerkingVersion<
+    TData = Awaited<
+        ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof getModulesObjectBeleidsuitwerkingVersion
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof getModulesObjectBeleidsuitwerkingVersion
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetModulesObjectBeleidsuitwerkingVersion<
+    TData = Awaited<
+        ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get specific beleidsuitwerking by uuid in a module
+ */
+
+export function useGetModulesObjectBeleidsuitwerkingVersion<
+    TData = Awaited<
+        ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+    >,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getModulesObjectBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions =
+        getGetModulesObjectBeleidsuitwerkingVersionQueryOptions(
+            moduleId,
+            objectUuid,
+            options
+        )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary List the last modified module object grouped per module ID
+ */
+export const beleidsuitwerkingGetListActiveModuleObjects = (
+    lineageId: number,
+    params: BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    signal?: AbortSignal
+) => {
+    return customInstance<ActiveModuleObjectsResponse[]>({
+        url: `/modules/objects/beleidsuitwerking/active/${lineageId}`,
+        method: 'GET',
+        params,
+        signal,
+    })
+}
+
+export const getBeleidsuitwerkingGetListActiveModuleObjectsQueryKey = (
+    lineageId: number,
+    params?: BeleidsuitwerkingGetListActiveModuleObjectsParams
+) => {
+    return [
+        `/modules/objects/beleidsuitwerking/active/${lineageId}`,
+        ...(params ? [params] : []),
+    ] as const
+}
+
+export const getBeleidsuitwerkingGetListActiveModuleObjectsQueryOptions = <
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>
+    >,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params: BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<
+                        typeof beleidsuitwerkingGetListActiveModuleObjects
+                    >
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getBeleidsuitwerkingGetListActiveModuleObjectsQueryKey(
+            lineageId,
+            params
+        )
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>>
+    > = ({ signal }) =>
+        beleidsuitwerkingGetListActiveModuleObjects(lineageId, params, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: lineageId !== null && lineageId !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BeleidsuitwerkingGetListActiveModuleObjectsQueryResult =
+    NonNullable<
+        Awaited<ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>>
+    >
+export type BeleidsuitwerkingGetListActiveModuleObjectsQueryError =
+    HTTPValidationError
+
+export function useBeleidsuitwerkingGetListActiveModuleObjects<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>
+    >,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params: BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<
+                        typeof beleidsuitwerkingGetListActiveModuleObjects
+                    >
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetListActiveModuleObjects
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetListActiveModuleObjects
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingGetListActiveModuleObjects<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>
+    >,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params: BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<
+                        typeof beleidsuitwerkingGetListActiveModuleObjects
+                    >
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetListActiveModuleObjects
+                        >
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<
+                            typeof beleidsuitwerkingGetListActiveModuleObjects
+                        >
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useBeleidsuitwerkingGetListActiveModuleObjects<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>
+    >,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params: BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<
+                        typeof beleidsuitwerkingGetListActiveModuleObjects
+                    >
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary List the last modified module object grouped per module ID
+ */
+
+export function useBeleidsuitwerkingGetListActiveModuleObjects<
+    TData = Awaited<
+        ReturnType<typeof beleidsuitwerkingGetListActiveModuleObjects>
+    >,
+    TError = HTTPValidationError,
+>(
+    lineageId: number,
+    params: BeleidsuitwerkingGetListActiveModuleObjectsParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<
+                        typeof beleidsuitwerkingGetListActiveModuleObjects
+                    >
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions =
+        getBeleidsuitwerkingGetListActiveModuleObjectsQueryOptions(
+            lineageId,
+            params,
+            options
+        )
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+    return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary Get specific beleidsuitwerking by uuid in a module
+ */
+export const getRevisionsBeleidsuitwerkingVersion = (
+    moduleId: number,
+    objectUuid: string,
+    signal?: AbortSignal
+) => {
+    return customInstance<BeleidsuitwerkingFull>({
+        url: `/revisions/${moduleId}/beleidsuitwerking/version/${objectUuid}`,
+        method: 'GET',
+        signal,
+    })
+}
+
+export const getGetRevisionsBeleidsuitwerkingVersionQueryKey = (
+    moduleId: number,
+    objectUuid: string
+) => {
+    return [
+        `/revisions/${moduleId}/beleidsuitwerking/version/${objectUuid}`,
+    ] as const
+}
+
+export const getGetRevisionsBeleidsuitwerkingVersionQueryOptions = <
+    TData = Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        >
+    }
+) => {
+    const { query: queryOptions } = options ?? {}
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getGetRevisionsBeleidsuitwerkingVersionQueryKey(moduleId, objectUuid)
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>
+    > = ({ signal }) =>
+        getRevisionsBeleidsuitwerkingVersion(moduleId, objectUuid, signal)
+
+    return {
+        queryKey,
+        queryFn,
+        enabled:
+            moduleId !== null &&
+            moduleId !== undefined &&
+            objectUuid !== null &&
+            objectUuid !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetRevisionsBeleidsuitwerkingVersionQueryResult = NonNullable<
+    Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>
+>
+export type GetRevisionsBeleidsuitwerkingVersionQueryError = HTTPValidationError
+
+export function useGetRevisionsBeleidsuitwerkingVersion<
+    TData = Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetRevisionsBeleidsuitwerkingVersion<
+    TData = Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<
+                        ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                    >,
+                    TError,
+                    Awaited<
+                        ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                    >
+                >,
+                'initialData'
+            >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetRevisionsBeleidsuitwerkingVersion<
+    TData = Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Get specific beleidsuitwerking by uuid in a module
+ */
+
+export function useGetRevisionsBeleidsuitwerkingVersion<
+    TData = Awaited<ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>>,
+    TError = HTTPValidationError,
+>(
+    moduleId: number,
+    objectUuid: string,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<
+                    ReturnType<typeof getRevisionsBeleidsuitwerkingVersion>
+                >,
+                TError,
+                TData
+            >
+        >
+    },
+    queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+} {
+    const queryOptions = getGetRevisionsBeleidsuitwerkingVersionQueryOptions(
         moduleId,
         objectUuid,
         options
