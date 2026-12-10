@@ -58,7 +58,7 @@ const ModuleDetail = () => {
         )
     }
 
-    const hasRestrictions = !canCreatePublication || !isModuleManager
+    const showPublicationTabs = canCreatePublication || isModuleManager
 
     if (isLoading || !module) return <LoaderContent />
 
@@ -69,10 +69,10 @@ const ModuleDetail = () => {
             <div className="col-span-6">
                 <Tabs
                     selectedKey={
-                        hasRestrictions ? activeTab : selectedRestrictedTab
+                        showPublicationTabs ? activeTab : selectedRestrictedTab
                     }
                     onSelectionChange={key => {
-                        if (hasRestrictions) {
+                        if (showPublicationTabs) {
                             handleTabChange(key)
                         } else {
                             setSelectedRestrictedTab(key as RestrictedTabType)
@@ -83,7 +83,7 @@ const ModuleDetail = () => {
                             ? ['besluiten']
                             : undefined
                     }>
-                    {hasRestrictions
+                    {showPublicationTabs
                         ? TABS.map(tab => (
                               <TabItem
                                   key={tab}
