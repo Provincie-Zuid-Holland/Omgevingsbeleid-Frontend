@@ -12,7 +12,7 @@ import { useNavigate } from 'react-router-dom'
 import {
     ModuleStatus,
     PackageType,
-    PublicationPackage,
+    PublicationActPackage,
 } from '@/api/fetchers.schemas'
 import usePermissions from '@/hooks/usePermissions'
 import useModalStore from '@/store/modalStore'
@@ -22,7 +22,7 @@ import { PublicationType } from '../../types'
 import { useActions } from './actions'
 import { getPackageStatusIcon } from './utils'
 
-interface PackageProps extends PublicationPackage {
+interface PackageProps extends PublicationActPackage {
     publicationType: PublicationType
     publicationUUID: string
     versionUUID: string
@@ -30,8 +30,6 @@ interface PackageProps extends PublicationPackage {
     environmentUUID?: string
     isLocked?: boolean
     canPublicate?: boolean
-    /** Module status the version is based on. Only shown for act (regeling) deliveries. */
-    moduleStatus?: ModuleStatus
 }
 
 const Package = ({
@@ -47,7 +45,7 @@ const Package = ({
     environmentUUID,
     canPublicate,
     Package_Type,
-    moduleStatus,
+    Module_Status,
 }: PackageProps) => {
     const navigate = useNavigate()
     const setActiveModal = useModalStore(state => state.setActiveModal)
@@ -83,13 +81,13 @@ const Package = ({
 
     const moduleStatusDate = useMemo(
         () =>
-            moduleStatus
+            Module_Status
                 ? formatDate(
-                      parseUtc(moduleStatus.Created_Date),
+                      parseUtc(Module_Status.Created_Date),
                       "dd-MM-yyyy 'om' HH:mm"
                   )
                 : null,
-        [moduleStatus]
+        [Module_Status]
     )
 
     const {
@@ -129,13 +127,13 @@ const Package = ({
                 </Text>
             </div>
 
-            {!!moduleStatus && (
+            {!!Module_Status && (
                 <div className="mr-auto">
                     <Text size="s" color="text-pzh-blue-500">
                         Gebaseerd op modulestatus
                     </Text>
                     <Text size="s" bold color="text-pzh-blue-500">
-                        {moduleStatus.Status} ({moduleStatusDate})
+                        {Module_Status.Status} ({moduleStatusDate})
                     </Text>
                 </div>
             )}

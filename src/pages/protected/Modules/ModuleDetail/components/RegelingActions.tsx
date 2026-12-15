@@ -90,7 +90,10 @@ const RegelingActions = ({
                 iconSize={16}
                 aria-label="Publicatie-validator"
                 onPress={() =>
-                    setActiveModal('publicationScan', { versionUUID })
+                    setActiveModal('publicationScan', {
+                        versionUUID,
+                        errors: undefined,
+                    })
                 }
             />
         </>

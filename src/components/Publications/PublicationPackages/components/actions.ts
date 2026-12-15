@@ -109,6 +109,7 @@ export const useActions = ({
                 ) {
                     setActiveModal('publicationScan', {
                         errors: error.response?.data.detail as any[],
+                        versionUUID: undefined,
                     })
                 }
                 console.error(
