@@ -56,7 +56,7 @@ const PublicationPackageReportUploadModal = () => {
         payload: PublicationPackageReportFormValues,
         helpers: FormikHelpers<PublicationPackageReportFormValues>
     ) => {
-        uploadReports
+        return uploadReports
             .mutateAsync({
                 actPackageUuid: modalState.packageUUID,
                 announcementPackageUuid: modalState.packageUUID,
@@ -241,10 +241,10 @@ const InnerForm = ({
                                             {!isSubmitting ? (
                                                 <TrashCan
                                                     size={16}
-                                                    className="-mt-[2px] ml-4 text-pzh-red-500"
+                                                    className="-mt-0.5 ml-4 text-pzh-red-500"
                                                 />
                                             ) : (
-                                                <LoaderSpinner className="-mt-[2px] ml-4 text-pzh-blue-500" />
+                                                <LoaderSpinner className="-mt-0.5 ml-4 text-pzh-blue-500" />
                                             )}
                                         </Button>
                                     </div>
