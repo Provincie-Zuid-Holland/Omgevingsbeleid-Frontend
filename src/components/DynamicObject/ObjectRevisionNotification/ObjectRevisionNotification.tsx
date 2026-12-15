@@ -5,6 +5,7 @@ import { Hyperlink, Notification } from '@pzh-ui/components'
 import { Link, useParams } from 'react-router-dom'
 
 import { Model, ModelReturnType } from '@/config/objects/types'
+import { generateObjectPath } from '@/utils/dynamicObject'
 
 interface ObjectRevisionNotificationProps {
     model: Model
@@ -67,7 +68,10 @@ const ObjectRevisionNotification = ({
                         {demonstrative} {singularReadable},{' '}
                         <Hyperlink asChild>
                             <Link
-                                to={`/${slugOverview}/${plural}/${latest.UUID}`}>
+                                to={generateObjectPath(
+                                    model.defaults.singular,
+                                    latest.UUID
+                                )}>
                                 bekijk hier de meest actuele versie
                             </Link>
                         </Hyperlink>

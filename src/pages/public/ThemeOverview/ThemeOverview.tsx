@@ -5,7 +5,7 @@ import { Heading, Text } from '@pzh-ui/components'
 import { keepPreviousData } from '@tanstack/react-query'
 import { Helmet } from 'react-helmet-async'
 
-import { useBeleidsdoelListValidLineages } from '@/api/fetchers'
+import { useObjectsDoListAllLatest } from '@/api/fetchers'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { Container } from '@/components/Container'
 import { LoaderContent } from '@/components/Loader'
@@ -22,8 +22,9 @@ const PAGE_LIMIT = 50
 function ThemeOverview() {
     const [currPage, setCurrPage] = useState(1)
 
-    const { isLoading, data } = useBeleidsdoelListValidLineages(
+    const { isLoading, data } = useObjectsDoListAllLatest(
         {
+            object_types: ['beleidsdoel'],
             limit: PAGE_LIMIT,
             offset: (currPage - 1) * PAGE_LIMIT,
         },
@@ -41,7 +42,7 @@ function ThemeOverview() {
     ]
 
     const transformedData = useMemo(
-        () => data?.results.map(({ Title, UUID }) => ({ Title, UUID })),
+        () => data?.results.map(({ Model }) => Model),
         [data]
     )
 

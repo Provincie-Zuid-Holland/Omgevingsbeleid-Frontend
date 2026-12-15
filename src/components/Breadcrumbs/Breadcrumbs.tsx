@@ -22,7 +22,8 @@ const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => (
                 <BreadcrumbItem
                     key={`breadcrumb-${index}`}
                     isCurrent={index === items.length - 1}
-                    asChild>
+                    asChild
+                    className="first-letter:capitalize">
                     {item.to && index !== items.length - 1 ? (
                         <Link to={item.to}>{item.name}</Link>
                     ) : (

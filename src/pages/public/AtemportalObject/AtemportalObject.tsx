@@ -123,7 +123,7 @@ const AtemportalObject = ({ model }: DynamicObjectProps) => {
                                     objectType={pluralCapitalize.toLowerCase()}
                                     objectSingular={singular}
                                     hasSearch={false}
-                                    title={`${pluralCapitalize} in ${demonstrative} ${demonstrativeSingular}`}
+                                    title={`Onderdelen in ${demonstrative} ${demonstrativeSingular}`}
                                 />
                             </div>
                         )

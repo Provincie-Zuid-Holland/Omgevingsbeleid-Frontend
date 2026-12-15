@@ -7,6 +7,7 @@ import Modal from '@/components/Modal'
 import * as models from '@/config/objects'
 import { ModelType } from '@/config/objects/types'
 import useNetworkStore from '@/store/networkStore'
+import { generateObjectPath } from '@/utils/dynamicObject'
 
 const NetworkModal = () => {
     const { activeNode, activeConnections } = useNetworkStore(
@@ -17,8 +18,7 @@ const NetworkModal = () => {
     )
 
     const model = models[activeNode?.Object_Type as ModelType] || {}
-    const { prefixSingular, singular, demonstrative, plural, slugOverview } =
-        model.defaults || {}
+    const { prefixSingular, singular, demonstrative } = model.defaults || {}
 
     return (
         <Modal id="objectDetails" title="Details van object">
@@ -39,7 +39,10 @@ const NetworkModal = () => {
                         return (
                             <li key={connection.UUID}>
                                 <Link
-                                    to={`/${model.defaults.slugOverview}/${model.defaults.plural}/${connection.UUID}`}
+                                    to={generateObjectPath(
+                                        model.defaults.singular,
+                                        connection.UUID
+                                    )}
                                     className="flex items-center justify-between border-b border-pzh-blue-900/35 px-2 pt-2 pb-1">
                                     <p className="leading-none underline decoration-1">
                                         {connection.Title}
@@ -55,7 +58,12 @@ const NetworkModal = () => {
             )}
 
             <Hyperlink asChild>
-                <Link to={`/${slugOverview}/${plural}/${activeNode?.UUID}`}>
+                <Link
+                    to={
+                        singular
+                            ? generateObjectPath(singular, activeNode?.UUID)
+                            : '/'
+                    }>
                     Bekijk de detailpagina van {demonstrative} {singular} in het
                     digitaal omgevingsbeleid
                 </Link>

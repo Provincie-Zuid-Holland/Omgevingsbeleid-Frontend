@@ -1,3 +1,5 @@
+import { measuresOverview } from '@/constants/measures'
+
 export const menuGroups = [
     {
         title: 'Omgevingsvisie',
@@ -34,8 +36,8 @@ export const menuGroups = [
                 to: '/omgevingsprogramma/gebiedsprogrammas',
             },
             {
-                text: 'Maatregelen',
-                to: '/omgevingsprogramma/maatregelen',
+                text: measuresOverview.name,
+                to: measuresOverview.to,
             },
         ],
     },

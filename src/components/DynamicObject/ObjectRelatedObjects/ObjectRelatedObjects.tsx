@@ -10,6 +10,7 @@ import {
 } from '@/api/fetchers.schemas'
 import * as models from '@/config/objects'
 import { ModelType } from '@/config/objects/types'
+import { generateObjectPath } from '@/utils/dynamicObject'
 
 interface ObjectRelatedObjectsProps {
     objects: WerkingsgebiedRelatedObjects
@@ -63,7 +64,7 @@ const RelatedObject = ({
     const path =
         type === 'module'
             ? `/${model.defaults.slugOverview}/${model.defaults.plural}/ontwerpversie/${Module_ID}/${UUID}`
-            : `/${model.defaults.slugOverview}/${model.defaults.plural}/${UUID}`
+            : generateObjectPath(model.defaults.singular, UUID)
 
     return (
         <Link

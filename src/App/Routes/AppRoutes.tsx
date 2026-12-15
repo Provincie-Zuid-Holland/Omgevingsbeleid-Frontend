@@ -1,12 +1,13 @@
 import { useCallback, useLayoutEffect } from 'react'
 
 import { useErrorBoundary } from 'react-error-boundary'
-import { useNavigate, useRoutes } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate, useRoutes } from 'react-router-dom'
 
 import * as annotations from '@/config/annotations'
 import { AnnotationType } from '@/config/annotations/types'
 import * as models from '@/config/objects'
 import { ModelType } from '@/config/objects/types'
+import { measuresOverview } from '@/constants/measures'
 import ModuleProvider from '@/context/ModuleContext'
 import ObjectProvider from '@/context/ObjectContext'
 import useAuth from '@/hooks/useAuth'
@@ -57,9 +58,20 @@ import {
 import About from '@/pages/public/About'
 import EnvironmentVision from '@/pages/public/EnvironmentVision'
 import MaintenancePage from '@/pages/public/MaintenancePage/MaintenancePage'
+import MeasuresOverview from '@/pages/public/MeasuresOverview'
 import globalErrorBoundary from '@/utils/globalErrorBoundary'
 
 import ProtectedRoute from './ProtectedRoute'
+
+const LegacyMeasureRedirect = () => {
+    const { search, hash } = useLocation()
+    return (
+        <Navigate
+            replace
+            to={{ pathname: measuresOverview.to, search, hash }}
+        />
+    )
+}
 
 const generatePublicModelRoutes = () =>
     Object.keys(models)
@@ -67,13 +79,20 @@ const generatePublicModelRoutes = () =>
         .map(model => {
             const config = models[model as ModelType]
             const { slugOverview, plural, atemporal } = config.defaults
+            const isMeasure =
+                config === models.maatregel ||
+                config === models.beleidsuitwerking
 
             return {
                 path: `${slugOverview}/${plural}`,
                 children: [
                     {
                         index: true,
-                        element: <DynamicOverviewPublic model={config} />,
+                        element: isMeasure ? (
+                            <LegacyMeasureRedirect />
+                        ) : (
+                            <DynamicOverviewPublic model={config} />
+                        ),
                     },
                     {
                         path: atemporal ? ':id' : ':uuid',
@@ -254,6 +273,17 @@ const AppRoutes = () => {
                 },
             ],
         },
+        { path: measuresOverview.to, element: <MeasuresOverview /> },
+        ...[
+            '/beleidsuitwerkingen-en-maatregelen',
+            '/maatregelen-en-beleidsuitwerkingen',
+            '/omgevingsprogramma/maatregelen-en-beleidsuitwerkingen',
+            '/maatregel',
+            '/omgevingsprogramma/maatregel',
+        ].map(path => ({
+            path,
+            element: <LegacyMeasureRedirect />,
+        })),
         ...generatePublicModelRoutes(),
 
         /** Protected Routes */

@@ -19,9 +19,13 @@ import Sidebar from '@/components/DynamicObject/ObjectSidebar'
 import { LoaderContent } from '@/components/Loader'
 import RevisionModal from '@/components/Modals/RevisionModal'
 import { Model, ModelReturnType } from '@/config/objects/types'
+import { measuresOverview } from '@/constants/measures'
 import useModalStore from '@/store/modalStore'
 import useRevisionStore from '@/store/revisionStore'
-import { getObjectRevisionBannerText } from '@/utils/dynamicObject'
+import {
+    generateObjectPath,
+    getObjectRevisionBannerText,
+} from '@/utils/dynamicObject'
 
 import NotFoundPage from '../NotFoundPage'
 
@@ -140,13 +144,15 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
             name: slugOverview || '',
             to: slugOverviewPublic ? `/${slugOverview}` : '/',
         },
-        { name: pluralCapitalize, to: `/${slugOverview}/${plural}` },
+        singular === 'maatregel' || singular === 'beleidsuitwerking'
+            ? measuresOverview
+            : { name: pluralCapitalize, to: `/${slugOverview}/${plural}` },
         ...(isRevision
             ? [
                   {
                       name: 'Ontwerpversie',
                       to: !latestIsError
-                          ? `/${slugOverview}/${plural}/${latest?.UUID}`
+                          ? generateObjectPath(singular, latest?.UUID)
                           : `/${slugOverview}/${plural}`,
                   },
               ]
@@ -201,7 +207,7 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                     'pt-4': !hideBreadcrumbs,
                 })}>
                 {!hideBreadcrumbs && (
-                    <div className="col-span-6 mb-8 capitalize">
+                    <div className="col-span-6 mb-8">
                         <Breadcrumbs items={breadcrumbPaths} />
                     </div>
                 )}

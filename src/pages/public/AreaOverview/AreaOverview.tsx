@@ -2,14 +2,16 @@ import { Heading, Text } from '@pzh-ui/components'
 
 import { Helmet } from 'react-helmet-async'
 
-import { useGebiedsprogrammaListValidLineages } from '@/api/fetchers'
+import { useObjectsDoListAllLatest } from '@/api/fetchers'
 import AreaCard from '@/components/AreaCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { Container } from '@/components/Container'
 import { LoaderContent, LoaderSpinner } from '@/components/Loader'
 
 function AreaOverview() {
-    const { data, isLoading } = useGebiedsprogrammaListValidLineages()
+    const { data, isLoading } = useObjectsDoListAllLatest({
+        object_types: ['gebiedsprogramma'],
+    })
 
     const breadcrumbPaths = [
         { name: 'Home', to: '/' },
@@ -42,10 +44,14 @@ function AreaOverview() {
                 <div className="col-span-6 mt-8">
                     {data ? (
                         <ul className="grid grid-cols-1 gap-9 lg:grid-cols-2 xl:grid-cols-3">
-                            {data.results.map(item => (
+                            {data.results.map(({ Model: item }) => (
                                 <li key={item.UUID}>
                                     <AreaCard
-                                        image={item?.Image}
+                                        image={
+                                            'Image' in item
+                                                ? item.Image
+                                                : undefined
+                                        }
                                         title={item?.Title || ''}
                                         link={`/omgevingsprogramma/gebiedsprogrammas/${item.UUID}`}
                                     />

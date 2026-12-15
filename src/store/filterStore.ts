@@ -57,6 +57,12 @@ const useFilterStore = create<FilterState>(set => ({
             label: 'Omgevingsprogramma',
             options: [
                 {
+                    label: models['beleidsuitwerking']['defaults'][
+                        'pluralCapitalize'
+                    ],
+                    value: 'beleidsuitwerking',
+                },
+                {
                     label: models['maatregel']['defaults']['pluralCapitalize'],
                     value: 'maatregel',
                 },

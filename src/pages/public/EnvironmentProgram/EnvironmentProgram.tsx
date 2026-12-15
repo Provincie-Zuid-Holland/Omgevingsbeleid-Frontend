@@ -10,6 +10,7 @@ import { Container } from '@/components/Container'
 import { LoaderSpinner } from '@/components/Loader'
 import PageHero from '@/components/PageHero'
 import model from '@/config/objects/programmaAlgemeen'
+import { measuresOverview } from '@/constants/measures'
 import imgEnvironmentProgram from '@/images/environment-program.webp'
 
 const META = {
@@ -179,18 +180,13 @@ function EnvironmentProgram() {
                         Bekijk de gebiedsprogramma’s
                     </Link>
                     <Heading level="2" className="mt-8">
-                        Maatregelen
+                        {measuresOverview.name}
                     </Heading>
-                    <Text className="mt-3">
-                        De maatregelen geven aan wat de provincie gaat doen om
-                        de keuzes uit te voeren. De maatregelen zijn een
-                        uitwerking van de beleidskeuzes en komen voort uit het
-                        Omgevingsprogramma.
-                    </Text>
+                    <Text className="mt-3">{measuresOverview.description}</Text>
                     <Link
                         className="mt-3 block text-pzh-green-500 underline hover:text-pzh-green-900"
-                        to="/omgevingsprogramma/maatregelen">
-                        Bekijk de maatregelen
+                        to={measuresOverview.to}>
+                        Bekijk de beleidsuitwerkingen en maatregelen
                     </Link>
                 </div>
             </Container>

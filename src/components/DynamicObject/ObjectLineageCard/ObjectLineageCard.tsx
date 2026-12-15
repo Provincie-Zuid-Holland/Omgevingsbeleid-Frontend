@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 
 import type { ModuleShort } from '@/api/fetchers.schemas'
 import type { Model } from '@/config/objects/types'
+import { generateObjectPath } from '@/utils/dynamicObject'
 
 type Status = 'Vigerend' | 'Gearchiveerd' | string
 
@@ -30,16 +31,6 @@ const statusToBorderClass = (status?: Status) =>
         : status === 'Gearchiveerd'
           ? 'border-pzh-gray-500'
           : 'border-pzh-blue-100'
-
-const toDetailHref = (
-    slugOverview: string,
-    plural: string,
-    uuid?: string,
-    module?: ModuleShort
-) =>
-    module
-        ? `/${slugOverview}/${plural}/ontwerpversie/${module.Module_ID}/${uuid}`
-        : `/${slugOverview}/${plural}/${uuid}`
 
 const ObjectLineageCard = ({
     model,
@@ -85,12 +76,14 @@ const ObjectLineageCard = ({
                 {!!slugOverviewPublic && (
                     <Hyperlink asChild icon={ArrowUpRightFromSquare}>
                         <Link
-                            to={toDetailHref(
-                                slugOverview || '',
-                                plural,
-                                UUID,
+                            to={
                                 module
-                            )}
+                                    ? `/${slugOverview}/${plural}/ontwerpversie/${module.Module_ID}/${UUID}`
+                                    : generateObjectPath(
+                                          model.defaults.singular,
+                                          UUID
+                                      )
+                            }
                             target="_blank"
                             rel="noopener noreferrer">
                             Bekijk deze versie

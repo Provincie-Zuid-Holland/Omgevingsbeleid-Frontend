@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { LoaderSpinner } from '@/components/Loader'
 import { Model, ModelReturnTypeBasicUnion } from '@/config/objects/types'
 import useObject from '@/hooks/useObject'
+import { generateObjectPath } from '@/utils/dynamicObject'
 import { parseUtc } from '@/utils/parseUtc'
 
 interface ObjectValidArchivedProps {
@@ -17,7 +18,6 @@ interface ObjectValidArchivedProps {
 const ObjectValidArchived = ({ model }: ObjectValidArchivedProps) => {
     const { data: object } = useObject()
 
-    const { slugOverview, plural } = model.defaults
     const { useGetValidLineage } = model.fetchers
 
     const { data, isLoading } =
@@ -76,7 +76,10 @@ const ObjectValidArchived = ({ model }: ObjectValidArchivedProps) => {
                         {archivedObjects?.map(object => (
                             <Link
                                 key={object.UUID}
-                                to={`/${slugOverview}/${plural}/${object.UUID}`}
+                                to={generateObjectPath(
+                                    model.defaults.singular,
+                                    object.UUID
+                                )}
                                 target="_blank"
                                 className="grid grid-cols-9 border-b border-pzh-gray-300 p-2 hover:bg-pzh-gray-100">
                                 <div className="col-span-5">

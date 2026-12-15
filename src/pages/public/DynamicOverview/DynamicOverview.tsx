@@ -6,10 +6,11 @@ import { useUpdateEffect } from '@react-hookz/web'
 import { keepPreviousData } from '@tanstack/react-query'
 import { Helmet } from 'react-helmet-async'
 
+import { useObjectsDoListAllLatest } from '@/api/fetchers'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { Container } from '@/components/Container'
 import ObjectList from '@/components/ObjectList'
-import { Model, ModelReturnTypeBasicUnion } from '@/config/objects/types'
+import { Model } from '@/config/objects/types'
 import useSearchParam from '@/hooks/useSearchParam'
 
 const PAGE_LIMIT = 50
@@ -24,7 +25,6 @@ function DynamicOverview({ model }: DynamicOverviewProps) {
 
     const [currPage, setCurrPage] = useState(parseInt(page || '1'))
 
-    const { useGetValid } = model.fetchers
     const {
         singular,
         plural,
@@ -35,35 +35,19 @@ function DynamicOverview({ model }: DynamicOverviewProps) {
         atemporal,
     } = model.defaults
 
-    const { data, isLoading } =
-        useGetValid?.<{
-            results?: ModelReturnTypeBasicUnion[]
-            total?: number
-        }>(
-            {
-                limit: PAGE_LIMIT,
-                offset: (currPage - 1) * PAGE_LIMIT,
-                sort_column: 'Title',
-                sort_order: 'ASC',
-            },
-            {
-                query: {
-                    placeholderData: keepPreviousData,
-                },
-            }
-        ) || {}
+    const { data, isLoading } = useObjectsDoListAllLatest(
+        {
+            object_types: [singular],
+            limit: PAGE_LIMIT,
+            offset: (currPage - 1) * PAGE_LIMIT,
+            sort_column: 'Title',
+            sort_order: 'ASC',
+        },
+        { query: { placeholderData: keepPreviousData } }
+    )
 
-    /**
-     * Create array of returned data with correct format
-     * sort data by Title
-     */
     const allObjects = useMemo(
-        () =>
-            data?.results?.map(({ Title, UUID, Object_ID }) => ({
-                Title,
-                UUID,
-                Object_ID,
-            })),
+        () => data?.results.map(({ Model }) => Model),
         [data]
     )
 

@@ -7,6 +7,7 @@ import { LoaderCard, LoaderSpinner } from '@/components/Loader'
 import SearchBar from '../SearchBar'
 
 interface ObjectListProps {
+    children?: React.ReactNode
     /** Type of the object */
     objectType: string
     /** Slug of the object */
@@ -17,6 +18,8 @@ interface ObjectListProps {
     objectKey?: 'uuid' | 'id'
     /** Array of objects */
     data?: {
+        to?: string
+        label?: string
         Title?: string | null
         UUID?: string
         Object_ID?: number
@@ -38,6 +41,7 @@ interface ObjectListProps {
 }
 
 const ObjectList = ({
+    children,
     data,
     objectType,
     objectSlug,
@@ -63,6 +67,7 @@ const ObjectList = ({
             </Heading>
         </div>
 
+        {children}
         {hasSearch &&
             objectSingular &&
             !isLoading &&
@@ -87,12 +92,22 @@ const ObjectList = ({
                     <li key={index} className="py-0.5">
                         <ListLink asChild>
                             <Link
-                                to={`/${objectSlug}/${
-                                    objectKey === 'uuid'
-                                        ? obj.UUID
-                                        : obj.Object_ID
-                                }`}>
-                                {obj.Title}
+                                to={
+                                    obj.to ??
+                                    `/${objectSlug}/${
+                                        objectKey === 'uuid'
+                                            ? obj.UUID
+                                            : obj.Object_ID
+                                    }`
+                                }>
+                                <p>
+                                    {obj.Title}{' '}
+                                    {obj.label && (
+                                        <span className="relative -top-0.5 ml-1 text-sm font-normal text-pzh-gray-600 italic">
+                                            {obj.label}
+                                        </span>
+                                    )}
+                                </p>
                             </Link>
                         </ListLink>
                     </li>

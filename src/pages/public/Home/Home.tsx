@@ -4,6 +4,7 @@ import { ArrowUpRightFromSquare } from '@pzh-ui/icons'
 import { Link } from 'react-router-dom'
 
 import { Container } from '@/components/Container'
+import { measuresOverview } from '@/constants/measures'
 import imageLanding from '@/images/landing-1.webp'
 import imageVisie from '@/images/landing-2.webp'
 import imageProgramma from '@/images/landing-3.webp'
@@ -151,9 +152,7 @@ const Home = () => (
                     <Text className="my-4">
                         In het Omgevingsprogramma staat beschreven welke{' '}
                         <Hyperlink asChild>
-                            <Link to="omgevingsprogramma/maatregelen">
-                                maatregelen
-                            </Link>
+                            <Link to={measuresOverview.to}>maatregelen</Link>
                         </Hyperlink>{' '}
                         de provincie treft om de visie waar te maken. Het
                         Omgevingsprogramma geeft bijvoorbeeld aan voor welke
