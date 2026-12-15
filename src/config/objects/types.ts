@@ -19,7 +19,7 @@ import {
     GebiedsprogrammaPostModulePatchObjectBody,
     MaatregelFull,
     MaatregelPostModulePatchObjectBody,
-    ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
+    ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic,
     NationaalBelangFull,
     ObjectStaticShort,
     ProgrammaAlgemeenFull,
@@ -58,6 +58,11 @@ export interface DynamicObjectBase<Q extends ModelQueryKeys = ModelQueryKeys> {
         icon: React.ElementType
         parentType?: ParentType
         hideBreadcrumbs?: boolean
+        hideSidebar?: boolean
+        hideTypeHeading?: boolean
+        publicOverview?: 'parent' | { name: string; to: string }
+        descriptionTitle?: string
+        showTargetCodesList?: boolean
         disabled?: boolean
         hideFromModuleFilter?: boolean
     }
@@ -135,10 +140,10 @@ export type ModelReturnType = BeleidsdoelFull &
     DocumentFull
 
 export type ModelReturnTypeBasic =
-    ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
+    ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic
 
 export type ModelReturnTypeBasicUnion =
-    ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic['Model']
+    ModuleObjectsResponseUnionAmbitieBasicBeleidsdoelBasicBeleidskeuzeBasicBeleidsregelBasicDocumentBasicGebiedsprogrammaBasicMaatregelBasicBeleidsuitwerkingBasicNationaalBelangBasicGebiedengroepBasicGebiedBasicGebiedsaanwijzingBasicProgrammaAlgemeenBasicVerplichtProgrammaBasicVisieAlgemeenBasicWerkingsgebiedBasicWettelijkeTaakBasic['Model']
 
 export type ModelPatchType = BeleidsdoelPostModulePatchObjectBody &
     AmbitiePostModulePatchObjectBody &

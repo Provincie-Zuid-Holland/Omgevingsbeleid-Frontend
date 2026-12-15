@@ -4,12 +4,16 @@ import { ArrowUpRightFromSquare } from '@pzh-ui/icons'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 
-import { useProgrammaAlgemeenListValidLineages } from '@/api/fetchers'
+import {
+    useProgrammaAlgemeenListValidLineages,
+    useVerplichtProgrammaListValidLineages,
+} from '@/api/fetchers'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { Container } from '@/components/Container'
 import { LoaderSpinner } from '@/components/Loader'
 import PageHero from '@/components/PageHero'
-import model from '@/config/objects/programmaAlgemeen'
+import modelProgrammaAlgemeen from '@/config/objects/programmaAlgemeen'
+import modelVerplichtProgramma from '@/config/objects/verplichtProgramma'
 import { measuresOverview } from '@/constants/measures'
 import imgEnvironmentProgram from '@/images/environment-program.webp'
 
@@ -30,14 +34,33 @@ const META = {
 }
 
 function EnvironmentProgram() {
-    const { data, isFetching } = useProgrammaAlgemeenListValidLineages(
+    const {
+        data: dataProgrammaAlgemeen,
+        isFetching: isFetchingProgrammaAlgemeen,
+    } = useProgrammaAlgemeenListValidLineages(
         { limit: 100 },
         {
             query: {
                 select: data =>
                     data.results.map(item => ({
                         text: item.Title,
-                        to: `${model.defaults.plural}/${item.UUID}`,
+                        to: `${modelProgrammaAlgemeen.defaults.plural}/${item.UUID}`,
+                    })),
+            },
+        }
+    )
+
+    const {
+        data: dataVerplichtProgramma,
+        isFetching: isFetchingVerplichtProgramma,
+    } = useVerplichtProgrammaListValidLineages(
+        { limit: 100 },
+        {
+            query: {
+                select: data =>
+                    data.results.map(item => ({
+                        text: item.Title,
+                        to: `${modelVerplichtProgramma.defaults.plural}/${item.UUID}`,
                     })),
             },
         }
@@ -82,7 +105,7 @@ function EnvironmentProgram() {
                             bold
                             size="l"
                             color="text-pzh-blue-500"
-                            className="mb-2 leading-[1]">
+                            className="mb-2 leading-none">
                             Het omgevingsprogramma op
                         </Text>
                         <div className="flex flex-col">
@@ -104,53 +127,68 @@ function EnvironmentProgram() {
                 </div>
 
                 <div className="col-span-6">
-                    {!isFetching && !!data?.length && (
-                        <>
-                            <Heading level="2" className="mt-8">
-                                Inleidende hoofdstukken
-                            </Heading>
+                    {!isFetchingProgrammaAlgemeen &&
+                        !!dataProgrammaAlgemeen?.length && (
+                            <>
+                                <Heading level="2" className="mt-8">
+                                    Inleidende hoofdstukken
+                                </Heading>
 
-                            <div className="mt-3 flex flex-col gap-1">
-                                {isFetching ? (
-                                    <LoaderSpinner />
-                                ) : (
-                                    <ul className="flex flex-col">
-                                        {data?.map(item => (
-                                            <ListLink key={item.to} asChild>
-                                                <li>
-                                                    <Link to={item.to}>
-                                                        {item.text}
-                                                    </Link>
-                                                </li>
-                                            </ListLink>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                        </>
-                    )}
+                                <div className="mt-3 flex flex-col gap-1">
+                                    {isFetchingProgrammaAlgemeen ? (
+                                        <LoaderSpinner />
+                                    ) : (
+                                        <ul className="flex flex-col">
+                                            {dataProgrammaAlgemeen?.map(
+                                                item => (
+                                                    <ListLink
+                                                        key={item.to}
+                                                        asChild>
+                                                        <li>
+                                                            <Link to={item.to}>
+                                                                {item.text}
+                                                            </Link>
+                                                        </li>
+                                                    </ListLink>
+                                                )
+                                            )}
+                                        </ul>
+                                    )}
+                                </div>
+                            </>
+                        )}
 
-                    <Heading level="2" className="mt-8">
-                        Verplichte programma’s
-                    </Heading>
-                    <Text className="mt-3">
-                        Verplichte programma's zijn meestal een voortzetting van
-                        de al bestaande plannen en programma's die volgen uit
-                        Europese regelgeving. Het gaat onder meer om de
-                        Richtlijn omgevingslawaai, de Kaderrichtlijn Water, de
-                        Europese Richtlijn Overstromingsrisico's en de Richtlijn
-                        luchtkwaliteit. De artikelen 3.6 tot en met 3.9 van de
-                        Omgevingswet verplichten gemeenten, waterschappen,
-                        provincies en het Rijk om voor deze domeinen programma's
-                        vast te stellen. Voor de provincies (artikel 3.8
-                        Omgevingswet) gaat het om het Regionaal waterprogramma,
-                        het Beheerplan Natura 2000 en het Actieplan geluid.
-                    </Text>
-                    <Link
-                        className="mt-3 block text-pzh-green-500 underline hover:text-pzh-green-900"
-                        to="/omgevingsprogramma/verplichte-programmas">
-                        Bekijk de verplichte programma’s
-                    </Link>
+                    {!isFetchingVerplichtProgramma &&
+                        !!dataVerplichtProgramma?.length && (
+                            <>
+                                <Heading level="2" className="mt-8">
+                                    Verplichte programma’s
+                                </Heading>
+
+                                <div className="mt-3 flex flex-col gap-1">
+                                    {isFetchingVerplichtProgramma ? (
+                                        <LoaderSpinner />
+                                    ) : (
+                                        <ul className="flex flex-col">
+                                            {dataVerplichtProgramma?.map(
+                                                item => (
+                                                    <ListLink
+                                                        key={item.to}
+                                                        asChild>
+                                                        <li>
+                                                            <Link to={item.to}>
+                                                                {item.text}
+                                                            </Link>
+                                                        </li>
+                                                    </ListLink>
+                                                )
+                                            )}
+                                        </ul>
+                                    )}
+                                </div>
+                            </>
+                        )}
+
                     <Heading level="2" className="mt-8">
                         Thematische programma’s
                     </Heading>

@@ -70,6 +70,7 @@ const beleidskeuze: DynamicObject<ModelFetchers, typeof queryKeys> = {
         icon: Split,
         parentType: 'Visie',
         slugOverviewPublic: true,
+        descriptionTitle: 'Wat wil de provincie bereiken?',
     },
     fetchers,
     queryKeys,

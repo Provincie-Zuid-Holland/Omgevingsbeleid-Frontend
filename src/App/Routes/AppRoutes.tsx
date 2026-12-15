@@ -42,7 +42,6 @@ import {
     Accessibility,
     AreaDetail,
     AreaOverview,
-    AtemportalObject,
     DynamicObject as DynamicObjectPublic,
     DynamicOverview as DynamicOverviewPublic,
     EnvironmentProgram,
@@ -63,14 +62,9 @@ import globalErrorBoundary from '@/utils/globalErrorBoundary'
 
 import ProtectedRoute from './ProtectedRoute'
 
-const LegacyMeasureRedirect = () => {
+const OverviewRedirect = ({ to }: { to: string }) => {
     const { search, hash } = useLocation()
-    return (
-        <Navigate
-            replace
-            to={{ pathname: measuresOverview.to, search, hash }}
-        />
-    )
+    return <Navigate replace to={{ pathname: to, search, hash }} />
 }
 
 const generatePublicModelRoutes = () =>
@@ -78,29 +72,27 @@ const generatePublicModelRoutes = () =>
         .filter(model => !!models[model as ModelType].defaults.slugOverview)
         .map(model => {
             const config = models[model as ModelType]
-            const { slugOverview, plural, atemporal } = config.defaults
-            const isMeasure =
-                config === models.maatregel ||
-                config === models.beleidsuitwerking
+            const { slugOverview, plural, atemporal, publicOverview } =
+                config.defaults
+            const redirectTo =
+                publicOverview === 'parent'
+                    ? `/${slugOverview}`
+                    : publicOverview?.to
 
             return {
                 path: `${slugOverview}/${plural}`,
                 children: [
                     {
                         index: true,
-                        element: isMeasure ? (
-                            <LegacyMeasureRedirect />
+                        element: redirectTo ? (
+                            <OverviewRedirect to={redirectTo} />
                         ) : (
                             <DynamicOverviewPublic model={config} />
                         ),
                     },
                     {
                         path: atemporal ? ':id' : ':uuid',
-                        element: atemporal ? (
-                            <AtemportalObject model={config} />
-                        ) : (
-                            <DynamicObjectPublic model={config} />
-                        ),
+                        element: <DynamicObjectPublic model={config} />,
                     },
                     ...(!atemporal
                         ? [
@@ -274,16 +266,6 @@ const AppRoutes = () => {
             ],
         },
         { path: measuresOverview.to, element: <MeasuresOverview /> },
-        ...[
-            '/beleidsuitwerkingen-en-maatregelen',
-            '/maatregelen-en-beleidsuitwerkingen',
-            '/omgevingsprogramma/maatregelen-en-beleidsuitwerkingen',
-            '/maatregel',
-            '/omgevingsprogramma/maatregel',
-        ].map(path => ({
-            path,
-            element: <LegacyMeasureRedirect />,
-        })),
         ...generatePublicModelRoutes(),
 
         /** Protected Routes */

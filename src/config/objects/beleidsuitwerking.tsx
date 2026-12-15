@@ -18,6 +18,7 @@ import {
     useBeleidsuitwerkingViewObjectVersion,
     useGetRevisionsBeleidsuitwerkingVersion,
 } from '@/api/fetchers'
+import { measuresOverview } from '@/constants/measures'
 import nsobImage from '@/images/nsob-rollen.png'
 import { generateDynamicSchema } from '@/validation/dynamicObject'
 import { schemaDefaults } from '@/validation/zodSchema'
@@ -59,6 +60,7 @@ const beleidsuitwerking: DynamicObject = {
         demonstrative: 'deze',
         slugOverview: 'omgevingsprogramma',
         slugOverviewPublic: true,
+        publicOverview: measuresOverview,
         description:
             'De beleidsuitwerkingen geven aan wat de provincie gaat doen om de keuzes uit te voeren. De beleidsuitwerkingen zijn een uitwerking van de beleidskeuzes en komen voort uit het Omgevingsprogramma.',
         icon: CalendarCheck,

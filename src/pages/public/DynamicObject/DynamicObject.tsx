@@ -19,7 +19,6 @@ import Sidebar from '@/components/DynamicObject/ObjectSidebar'
 import { LoaderContent } from '@/components/Loader'
 import RevisionModal from '@/components/Modals/RevisionModal'
 import { Model, ModelReturnType } from '@/config/objects/types'
-import { measuresOverview } from '@/constants/measures'
 import useModalStore from '@/store/modalStore'
 import useRevisionStore from '@/store/revisionStore'
 import {
@@ -28,14 +27,29 @@ import {
 } from '@/utils/dynamicObject'
 
 import NotFoundPage from '../NotFoundPage'
+import TargetCodesList from './TargetCodesList'
+import usePublicObject from './usePublicObject'
 
 interface DynamicObjectProps {
     model: Model
     isRevision?: boolean
 }
 
-const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
-    const { moduleId, uuid } = useParams()
+const DynamicObject = ({
+    model,
+    isRevision: revisionRoute,
+}: DynamicObjectProps) => {
+    const { moduleId } = useParams()
+    const {
+        data: loadedObject,
+        latest: latestData,
+        isLoading,
+        isError,
+        isModuleFallback,
+        isNumericId,
+    } = usePublicObject(model)
+    const data = loadedObject ?? {}
+    const isRevision = isNumericId ? isModuleFallback : revisionRoute
 
     const { setInitialObject, setRevisionFrom, setRevisionTo } =
         useRevisionStore(
@@ -57,42 +71,18 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
         slugOverviewPublic,
         singular,
         hideBreadcrumbs,
+        hideSidebar,
+        publicOverview,
+        descriptionTitle,
+        showTargetCodesList,
     } = model.defaults
-    const {
-        useGetVersion,
-        useGetValidLineage,
-        useGetLatestLineage,
-        useGetRevision,
-    } = model.fetchers
-
-    const versionData = useGetVersion<ModelReturnType>?.(uuid!, {
-        query: { enabled: !!uuid && !moduleId },
-    })
-    const revisionData = useGetRevision<ModelReturnType>?.(
-        parseInt(moduleId!),
-        uuid!,
-        {
-            query: { enabled: !!uuid && !!moduleId },
-        }
-    )
-
-    const objectData = useMemo(() => {
-        if (!!moduleId && !!uuid) {
-            return revisionData
-        }
-
-        return versionData
-    }, [moduleId, uuid, versionData, revisionData])
-
-    const { data = {}, isLoading, isError } = objectData || {}
-
+    const { useGetValidLineage } = model.fetchers
     const {
         data: latest,
         isLoading: latestIsLoading,
         isError: latestIsError,
-    } = useGetLatestLineage?.<ModelReturnType>(data!.Object_ID!, {
-        query: { enabled: !!data?.Object_ID },
-    }) || {}
+    } = latestData || {}
+    const showSidebar = !hideSidebar && !model.defaults.atemporal
     const { data: revisions, isPending: revisionsLoading } =
         useGetValidLineage?.<{ results?: ModelReturnType[] }>(
             data!.Object_ID!,
@@ -101,7 +91,8 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
             },
             {
                 query: {
-                    enabled: !!data?.Object_ID,
+                    enabled:
+                        showSidebar && !isModuleFallback && !!data?.Object_ID,
                     select: (e: { results: ModelReturnType[] }) => {
                         if (isRevision) {
                             return {
@@ -144,16 +135,22 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
             name: slugOverview || '',
             to: slugOverviewPublic ? `/${slugOverview}` : '/',
         },
-        singular === 'maatregel' || singular === 'beleidsuitwerking'
-            ? measuresOverview
-            : { name: pluralCapitalize, to: `/${slugOverview}/${plural}` },
+        ...(publicOverview === 'parent'
+            ? []
+            : [
+                  publicOverview ?? {
+                      name: pluralCapitalize,
+                      to: `/${slugOverview}/${plural}`,
+                  },
+              ]),
         ...(isRevision
             ? [
                   {
                       name: 'Ontwerpversie',
-                      to: !latestIsError
-                          ? generateObjectPath(singular, latest?.UUID)
-                          : `/${slugOverview}/${plural}`,
+                      to:
+                          !latestIsError && latest?.UUID
+                              ? generateObjectPath(singular, latest?.UUID)
+                              : `/${slugOverview}/${plural}`,
                   },
               ]
             : []),
@@ -163,12 +160,12 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
     /**
      * Set initial object which can be used in the revision modal
      */
+    const initialObject = isRevision ? loadedObject : latest
     useEffect(() => {
-        setInitialObject(isRevision ? data : latest)
-        setRevisionFrom(isRevision ? data : latest)
+        setInitialObject(initialObject)
+        setRevisionFrom(initialObject)
         setRevisionTo(undefined)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [latest])
+    }, [initialObject, setInitialObject, setRevisionFrom, setRevisionTo])
 
     if (isLoading) return <LoaderContent />
 
@@ -212,7 +209,11 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                     </div>
                 )}
 
-                <div className="order-2 col-span-6 mt-6 flex flex-col xl:col-span-4 xl:mt-0">
+                <div
+                    className={classNames(
+                        'order-2 col-span-6 mt-6 flex flex-col xl:col-span-4 xl:mt-0',
+                        { 'xl:col-start-2': !showSidebar }
+                    )}>
                     <Heading
                         level="1"
                         size="xxl"
@@ -241,9 +242,11 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                             </Notification>
                         ))}
 
-                    <Heading level="2" size="m" className="order-1">
-                        {singularCapitalize}
-                    </Heading>
+                    {!model.defaults.hideTypeHeading && (
+                        <Heading level="2" size="m" className="order-1">
+                            {singularCapitalize}
+                        </Heading>
+                    )}
 
                     <div
                         className={classNames('order-4', {
@@ -252,17 +255,9 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                         <ObjectContent
                             data={data || {}}
                             customTitle={
-                                singular === 'beleidskeuze'
-                                    ? {
-                                          Description:
-                                              'Wat wil de provincie bereiken?',
-                                      }
-                                    : singular === 'maatregel'
-                                      ? {
-                                            Description:
-                                                'Wat gaat de provincie doen?',
-                                        }
-                                      : undefined
+                                descriptionTitle
+                                    ? { Description: descriptionTitle }
+                                    : undefined
                             }
                         />
                     </div>
@@ -280,7 +275,17 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                         </div>
                     )}
 
-                    {!!model.allowedConnections && (
+                    {showTargetCodesList && (
+                        <TargetCodesList
+                            data={data}
+                            title={`Onderdelen in ${model.defaults.demonstrative} ${model.defaults.demonstrativeSingular}`}
+                            className={classNames('order-8', {
+                                'line-through': isTerminate,
+                            })}
+                        />
+                    )}
+
+                    {!showTargetCodesList && !!model.allowedConnections && (
                         <div
                             className={classNames('order-8', {
                                 'line-through': isTerminate,
@@ -304,28 +309,34 @@ const DynamicObject = ({ model, isRevision }: DynamicObjectProps) => {
                     )}
                 </div>
 
-                <div className="order-1 col-span-6 xl:col-span-2">
-                    <Sidebar
-                        revisions={revisions?.results}
-                        revisionsLoading={revisionsLoading}
-                        model={model}
-                        handleModal={() => setActiveModal('revision')}
-                        isRevision={isRevision}
-                        {...data}
-                    />
-                </div>
+                {showSidebar && (
+                    <div className="order-1 col-span-6 xl:col-span-2">
+                        <Sidebar
+                            revisions={revisions?.results}
+                            revisionsLoading={
+                                !isModuleFallback && revisionsLoading
+                            }
+                            model={model}
+                            handleModal={() => setActiveModal('revision')}
+                            isRevision={isRevision}
+                            {...data}
+                        />
+                    </div>
+                )}
             </Container>
 
-            {!!revisions?.results && revisions.results.length > 1 && (
-                <RevisionModal
-                    model={model}
-                    revisions={revisions?.results}
-                    isOpen={revisionModalOpen}
-                    onClose={() => setRevisionModalOpen(false)}
-                    latestUUID={latest?.UUID}
-                    moduleId={moduleId ? parseInt(moduleId) : undefined}
-                />
-            )}
+            {showSidebar &&
+                !!revisions?.results &&
+                revisions.results.length > 1 && (
+                    <RevisionModal
+                        model={model}
+                        revisions={revisions?.results}
+                        isOpen={revisionModalOpen}
+                        onClose={() => setRevisionModalOpen(false)}
+                        latestUUID={latest?.UUID}
+                        moduleId={moduleId ? parseInt(moduleId) : undefined}
+                    />
+                )}
         </>
     )
 }

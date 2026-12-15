@@ -2,7 +2,6 @@ import About from './About'
 import Accessibility from './Accessibility'
 import AreaDetail from './AreaDetail'
 import AreaOverview from './AreaOverview'
-import AtemportalObject from './AtemportalObject'
 import DynamicObject from './DynamicObject'
 import DynamicOverview from './DynamicOverview'
 import EnvironmentProgram from './EnvironmentProgram'
@@ -21,7 +20,6 @@ export {
     Accessibility,
     AreaDetail,
     AreaOverview,
-    AtemportalObject,
     DynamicObject,
     DynamicOverview,
     EnvironmentProgram,

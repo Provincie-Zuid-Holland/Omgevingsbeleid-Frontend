@@ -18,6 +18,7 @@ import {
     useMaatregelViewObjectLatest,
     useMaatregelViewObjectVersion,
 } from '@/api/fetchers'
+import { measuresOverview } from '@/constants/measures'
 import nsobImage from '@/images/nsob-rollen.png'
 import { generateDynamicSchema } from '@/validation/dynamicObject'
 import { schemaDefaults } from '@/validation/zodSchema'
@@ -59,6 +60,8 @@ const maatregel: DynamicObject = {
         demonstrative: 'deze',
         slugOverview: 'omgevingsprogramma',
         slugOverviewPublic: true,
+        publicOverview: measuresOverview,
+        descriptionTitle: 'Wat gaat de provincie doen?',
         description:
             'De maatregelen geven aan wat de provincie gaat doen om de keuzes uit te voeren. De maatregelen zijn een uitwerking van de beleidskeuzes en komen voort uit het Omgevingsprogramma.',
         icon: CalendarCheck,

@@ -55,6 +55,10 @@ const verplichtProgramma: DynamicObject = {
         demonstrativeSingular: 'verplichte programma',
         slugOverview: 'omgevingsprogramma',
         slugOverviewPublic: true,
+        publicOverview: 'parent',
+        hideSidebar: true,
+        hideTypeHeading: true,
+        showTargetCodesList: true,
         icon: CircleExclamation,
     },
     staticData: [
