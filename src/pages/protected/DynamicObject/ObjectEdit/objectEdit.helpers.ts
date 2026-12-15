@@ -114,8 +114,8 @@ export const getDefaultValues = (object?: Record<string, any>) => ({
             value: item.Code,
         })),
     }),
-    ...((object?.Maatregelen_Statics ?? object?.Geo_Statics) && {
-        Target_Codes: (object?.Maatregelen_Statics ?? object?.Geo_Statics).map(
+    ...(object?.Target_Codes_Statics && {
+        Target_Codes: object?.Target_Codes_Statics.map(
             (item: ObjectStatics) => ({
                 label: item.Cached_Title,
                 objectType: item.Object_Type,
