@@ -45,11 +45,11 @@ const DynamicObject = ({
         latest: latestData,
         isLoading,
         isError,
-        isModuleFallback,
+        isModuleVersion,
         isNumericId,
     } = usePublicObject(model)
     const data = loadedObject ?? {}
-    const isRevision = isNumericId ? isModuleFallback : revisionRoute
+    const isRevision = isNumericId ? isModuleVersion : revisionRoute
 
     const { setInitialObject, setRevisionFrom, setRevisionTo } =
         useRevisionStore(
@@ -92,7 +92,7 @@ const DynamicObject = ({
             {
                 query: {
                     enabled:
-                        showSidebar && !isModuleFallback && !!data?.Object_ID,
+                        showSidebar && !isModuleVersion && !!data?.Object_ID,
                     select: (e: { results: ModelReturnType[] }) => {
                         if (isRevision) {
                             return {
@@ -314,7 +314,7 @@ const DynamicObject = ({
                         <Sidebar
                             revisions={revisions?.results}
                             revisionsLoading={
-                                !isModuleFallback && revisionsLoading
+                                !isModuleVersion && revisionsLoading
                             }
                             model={model}
                             handleModal={() => setActiveModal('revision')}

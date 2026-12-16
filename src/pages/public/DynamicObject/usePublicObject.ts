@@ -24,32 +24,32 @@ export default function usePublicObject(model: Model) {
         { query: { enabled: !!uuid && !byId && !!moduleId } }
     )
     const requested = moduleId ? requestedRevision : version
-    const objectId = byId ? numericId : requested?.data?.Object_ID
-    const latest = useGetLatestLineage?.<ModelReturnType>(objectId!, {
-        query: { enabled: byId ? validId : !!objectId },
-    })
-
-    const missing =
-        validId &&
-        !latest?.data &&
-        (!latest ||
-            latest.isSuccess ||
-            (isAxiosError(latest.error) &&
-                latest.error.response?.status === 404))
-    const shouldFetchModule = missing && !!moduleId
+    const shouldFetchModule =
+        validId && !!moduleId && !!useGetLatestLineageInModule
     const inModule = useGetLatestLineageInModule?.<ModelReturnType>(
         Number(moduleId),
         numericId,
         { query: { enabled: shouldFetchModule } }
     )
-    const result = shouldFetchModule ? inModule : byId ? latest : requested
+    const moduleStatus = isAxiosError(inModule?.error)
+        ? inModule.error.response?.status
+        : undefined
+    const moduleMissing =
+        !inModule?.data &&
+        (inModule?.isSuccess || moduleStatus === 400 || moduleStatus === 404)
+    const isModuleVersion = shouldFetchModule && !moduleMissing
+    const objectId = byId ? numericId : requested?.data?.Object_ID
+    const latest = useGetLatestLineage?.<ModelReturnType>(objectId!, {
+        query: { enabled: byId ? validId && !isModuleVersion : !!objectId },
+    })
+    const result = isModuleVersion ? inModule : byId ? latest : requested
     const data = byId && !validId ? undefined : result?.data
     return {
-        latest,
+        latest: isModuleVersion ? undefined : latest,
         data,
         isLoading: result?.isLoading,
         isError: !data && !result?.isLoading,
-        isModuleFallback: shouldFetchModule,
+        isModuleVersion,
         isNumericId: byId,
     }
 }
