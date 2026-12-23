@@ -85,6 +85,11 @@ const Packages = ({
         environmentUUID: environment?.UUID,
     })
 
+    const canRetryAnnouncement =
+        publicationType === 'announcement' &&
+        packageType === 'publication' &&
+        data?.at(-1)?.Report_Status === ReportStatusType.failed
+
     return (
         <div className="grid grid-cols-12 border-b border-pzh-gray-200 last:border-b-0">
             <div className="col-span-3 p-6 pt-9">
@@ -150,7 +155,8 @@ const Packages = ({
                                 />
                             ))}
 
-                            {((!version.Is_Locked && !environment?.Is_Locked) ||
+                            {(((!version.Is_Locked || canRetryAnnouncement) &&
+                                !environment?.Is_Locked) ||
                                 (environment?.Is_Locked &&
                                     packageType !== 'publication')) && (
                                 <PackageCreate
