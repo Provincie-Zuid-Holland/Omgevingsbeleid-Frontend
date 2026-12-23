@@ -99,7 +99,7 @@ const verplichtProgramma: DynamicObject = {
                     placeholder:
                         'Zoek en kies een maatregel of beleidsuitwerking',
                     filterParams: {
-                        object_types: ['maatregel'],
+                        object_types: ['maatregel', 'beleidsuitwerking'],
                     },
                     filterOnModule: true,
                     required: true,
